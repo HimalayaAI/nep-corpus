@@ -18,8 +18,9 @@ cd constitution-lean
 
 For the complete demo, install `uv`, FFmpeg and Manim's Cairo/Pango dependencies,
 then run `./scripts/build_all.sh`. Narration is generated with Gemini 3.8 Flash TTS when `GEMINI_API_KEY` is set; otherwise provide chapter WAVs as described in `demo/README.md`.
-Open `output/explorer.html` directly, or run `make serve` and visit
-`http://127.0.0.1:8765/output/explorer.html`.
+Open the single-file `output/nepal-constitution-demo.html` directly for the interactive
+source/reference explorer. Open `output/explorer.html` for the narrated video companion,
+or run `make serve` and visit `http://127.0.0.1:8765/output/explorer.html`.
 
 Existing local checkout:
 

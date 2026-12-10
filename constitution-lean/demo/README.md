@@ -4,15 +4,13 @@ An original mathematical explainer made with **Manim Community**, using dark
 surfaces, evolving diagrams, colored quantities and counterexamples. It does not
 reuse 3Blue1Brown artwork, characters, narration or branding.
 
-The standalone `output/explorer.html` embeds the article snapshot and includes a
-current-membership voting simulator, article search, source links, annotations,
-and the final video player. Generate it with `python3 demo/build_explorer.py`.
+The self-contained `output/nepal-constitution-demo.html` embeds the indexed articles, annotations, and reference candidates in one HTML file. It includes an interactive reference map, bilingual source panel, Article 274 simulator, and explicit formalization limits. Generate it with `python3 demo/build_singlefile.py`.
+
+`output/explorer.html` remains the separate video companion with a player and article search; generate it with `python3 demo/build_explorer.py`.
 
 The movie uses the project's real `output/demo-data.json`, produced only after
 verification. Source code and narration are included. On-screen mathematical labels are
-part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Seven chapters explain the
-structure, source/model distinction, parliamentary composition, thresholds, a
-pooling counterexample, negative tests, and corpus review gates.
+part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Eight chapters explain the structure, source/model distinction, a pending English/Nepali quotation pair, parliamentary composition, thresholds, a pooling counterexample, negative tests, and corpus review gates.
 
 ## Reproduce
 
@@ -30,7 +28,7 @@ Narration uses Gemini 3.8 Flash TTS with the Kore voice and a restrained
 documentary style. Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and run
 `python3 demo/synthesize_gemini.py`. The generated chapter WAVs are cached locally
 and ignored by Git. The API script is reproducible, but cached voice assets are not
-committed. You can supply replacement WAVs named for the seven scene classes. Narration is synthetic, not a human recording.
+committed. You can supply replacement WAVs named for the eight scene classes. Narration is synthetic, not a human recording.
 The fonts used are Arial and Georgia, with Pango fallback for Devanagari. Install
 substitutes and adjust `label()` if reproducing on another OS.
 

@@ -14,5 +14,13 @@
     "license": "CC0-1.0",
     "checkout": "sparse: UsLaw/Kernel and root files",
     "role": "reference only, not imported or built"
+  },
+  {
+    "name": "lean-canadian-law",
+    "url": "https://github.com/richardsondx/lean-canadian-law.git",
+    "commit": "1f0f1acf99343862887d62981a449b387f38fa23",
+    "license": "MIT",
+    "checkout": "full shallow clone",
+    "role": "reference only, not imported or built"
   }
 ]

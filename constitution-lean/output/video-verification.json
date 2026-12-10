@@ -1,19 +1,13 @@
 {
-  "duration_seconds": 218.066667,
+  "duration_seconds": 256.433333,
   "width": 1920,
   "height": 1080,
   "fps": "30/1",
   "video_codec": "h264",
   "audio_codec": "aac",
   "subtitle_streams": 0,
-  "chapters": 7,
+  "chapters": 8,
   "full_decode": "passed",
-  "narration": {
-    "provider": "Gemini",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "Kore"
-  },
-  "visual_review_artifact": "demo-contact-sheet.jpg",
-  "captions": false,
-  "on_screen_text": "part of the animation; no caption overlay or subtitle stream"
+  "narration": "Gemini 3.8 Flash TTS, Kore voice",
+  "visual_review_artifact": "demo-contact-sheet.jpg"
 }

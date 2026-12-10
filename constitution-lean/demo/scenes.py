@@ -34,7 +34,7 @@ class Chapter(Scene):
         self.start=self.time
         self.add_sound(str(ROOT/f'demo/audio/{self.__class__.__name__}.wav'))
         top=label('HIMALAYA AI   /   CONSTITUTION IN LEAN',16,MUTED).to_corner(UL,buff=.42)
-        number=label(f'{self.chapter:02d} / 07',16,MUTED).to_corner(UR,buff=.42)
+        number=label(f'{self.chapter:02d} / 08',16,MUTED).to_corner(UR,buff=.42)
         line=Line(LEFT*6.65+UP*3.32,RIGHT*6.65+UP*3.32,stroke_color='#283345',stroke_width=1)
         titleobj=label(title,38).move_to(UP*2.62)
         subobj=label(sub,20,MUTED).move_to(UP*1.98)
@@ -99,8 +99,28 @@ class EvidenceToModel(Chapter):
         self.note('A proof checks a proposition. Legal fidelity needs source review.',GOLD)
         self.finish()
 
-class TwoHouses(Chapter):
+class BilingualEvidence(Chapter):
     chapter=3
+    def construct(self):
+        self.begin('Pair the texts. Keep review visible.','One provision · separate source witnesses · alignment pending')
+        left=RoundedRectangle(width=5.55,height=3.15,corner_radius=.08,stroke_color=BLUE,stroke_width=2).move_to(LEFT*3.08+UP*.22)
+        right=RoundedRectangle(width=5.55,height=3.15,corner_radius=.08,stroke_color=GOLD,stroke_width=2).move_to(RIGHT*3.08+UP*.22)
+        lhead=label('ENGLISH CONSOLIDATION',18,BLUE).move_to(left.get_top()+DOWN*.31)
+        rhead=label('मूल नेपाली पाठ',22,GOLD).move_to(right.get_top()+DOWN*.31)
+        en=label('Any law inconsistent with this\nConstitution shall, to the extent of\nsuch inconsistency, be void.',23,INK).move_to(left).scale(.88)
+        ne=label('यस संविधानसँग बाझिने कानून\nबाझिएको हदसम्म अमान्य हुनेछ ।',26,INK).move_to(right).scale(.9)
+        self.play(Create(left),Create(right),FadeIn(lhead),FadeIn(rhead),run_time=1.2)
+        self.play(Write(en),Write(ne),run_time=2.4)
+        ep=label('Government English PDF · page 3',17,MUTED).next_to(left,DOWN,buff=.16)
+        np=label('Government Nepali PDF · page image 2',17,MUTED).next_to(right,DOWN,buff=.16)
+        self.play(FadeIn(ep),FadeIn(np),run_time=.8)
+        status=label('3 quote pairs in pilot  ·  independent review pending',22,GOLD).move_to(DOWN*2.35)
+        self.play(FadeIn(status,shift=UP*.12),run_time=.8)
+        self.note('A paired record is evidence for review, not a certified translation.',GOLD)
+        self.finish()
+
+class TwoHouses(Chapter):
+    chapter=4
     def construct(self):
         self.begin('Two Houses. Two denominators.','Constitutional capacity is not necessarily current membership')
         left=grid(275,25,.19,radius=.048).move_to([-3.2,.15,0])
@@ -120,7 +140,7 @@ class TwoHouses(Chapter):
         self.finish()
 
 class Threshold(Chapter):
-    chapter=4
+    chapter=5
     def construct(self):
         self.begin('Where does the last vote land?','Article 274(8) · pilot reading: apply the threshold separately to each House')
         eq=equation('a / n ≥ 2 / 3',56).move_to(UP*.95)
@@ -142,7 +162,7 @@ class Threshold(Chapter):
         self.finish()
 
 class PoolingTrap(Chapter):
-    chapter=5
+    chapter=6
     def construct(self):
         self.begin('A tempting shortcut fails','A counterexample to pooling votes across the two Houses')
         l=equation('200 / 275',44,BLUE).move_to([-3.4,.9,0])
@@ -163,7 +183,7 @@ class PoolingTrap(Chapter):
         self.finish()
 
 class ProofBoundary(Chapter):
-    chapter=6
+    chapter=7
     def construct(self):
         self.begin('Make the checker earn trust','Successful proofs, rejected mutations, and an explicit trust boundary')
         stats=VGroup(label(str(verified_data()['theorem_count']),64,TEAL),label('THEOREMS CHECKED',20,MUTED),
@@ -179,7 +199,7 @@ class ProofBoundary(Chapter):
         self.finish()
 
 class CorpusGate(Chapter):
-    chapter=7
+    chapter=8
     def construct(self):
         self.begin('A proof becomes a traceable example','Source → interpretation → theorem → review → training')
         names=['Quotation','Model','Proof','Review','Training']

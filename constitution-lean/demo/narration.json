@@ -1,9 +1,42 @@
 [
-  {"scene":"ConstitutionMap","title":"A constitution as a structured object","text":"What would it mean to formalize Nepal's Constitution? Start with a map: three hundred and eight articles, organized into thirty five parts. Each point here is an article. The connections are explicit reference candidates extracted from the text. Lean can check the structure of this map. Understanding what each provision means is a separate task."},
-  {"scene":"EvidenceToModel","title":"From source to proposition","text":"Every claim begins with a source. We preserve government published English and Nepali documents, identify their exact bytes, and keep page references. The Nepali PDF looks correct, but its extracted text contains character errors. That text stays in quarantine. A legal interpretation becomes an explicit model. A proof checks the model; it does not certify the translation or the interpretation."},
-  {"scene":"TwoHouses","title":"Two houses, two denominators","text":"Consider the composition of Parliament. The House of Representatives has a constitutional capacity of two hundred and seventy five: one hundred and sixty five constituency seats, plus one hundred and ten proportional seats. The National Assembly has fifty nine: fifty six elected and three nominated. These sums are checked in Lean. Capacity is different from the number of members currently holding office."},
-  {"scene":"Threshold","title":"Where does the last vote land?","text":"For the pilot reading of Article two hundred and seventy four, apply the two thirds condition to each House. If a is the number of yes votes and n is current membership, three times a must be at least two times n. With all seats occupied, the smallest passing counts are one hundred and eighty four, and forty. One vote less fails in either House."},
-  {"scene":"PoolingTrap","title":"A tempting shortcut fails","text":"Now try a tempting shortcut: pool both Houses together. Two hundred votes in the larger House, and twenty three in the smaller House, produce two hundred and twenty three votes out of three hundred and thirty four. The pooled test passes. But twenty three is below forty, so the per House model rejects it. This is a mistake in the shortcut, not a discovered flaw in Nepal's Constitution."},
-  {"scene":"ProofBoundary","title":"Make the checker earn trust","text":"A useful checker must reject wrong answers. We deliberately ask it to accept a missing article, an impossible vote count, and a wrong seat total. Those claims fail to compile. The successful theorems also receive an axiom audit. Yet the voting condition is only one part of amendment procedure. Provincial consent, constitutional limits, deadlines, and authentication still need separate treatment."},
-  {"scene":"CorpusGate","title":"From proof to a trustworthy corpus","text":"Finally, connect the proof back to a training example. Keep the quotation, source page, interpretation, theorem, and review status together. Research examples can be inspected now. Approved training examples remain behind bilingual and legal review. This is an end to end foundation: a complete article index, a small checked semantic pilot, and a visible path toward a richer Nepali constitutional corpus."}
+  {
+    "scene": "ConstitutionMap",
+    "title": "A constitution as a structured object",
+    "text": "What would it mean to formalize Nepal's Constitution? Start with a map: three hundred and eight articles, organized into thirty five parts. Each point here is an article. The connections are explicit reference candidates extracted from the text. Lean can check the structure of this map. Understanding what each provision means is a separate task."
+  },
+  {
+    "scene": "EvidenceToModel",
+    "title": "From source to proposition",
+    "text": "Every claim begins with a source. We preserve government published English and Nepali documents, identify their exact bytes, and keep page references. The Nepali PDF looks correct, but its extracted text contains character errors. That text stays in quarantine. A legal interpretation becomes an explicit model. A proof checks the model; it does not certify the translation or the interpretation."
+  },
+  {
+    "scene": "BilingualEvidence",
+    "title": "Two languages, separate witnesses",
+    "text": "To make the training context comprehensive, Nepali and English need to travel together, each tied to its own source edition and page. Here Article 1 appears in an English government consolidation and a Nepali quotation transcribed from the official page image. The Nepali PDF renders correctly, but its text extraction is unreliable. There are only three hand-transcribed quote pairs in this pilot, and they still need independent bilingual and legal review. We do not treat the two strings as a verified equivalent translation yet."
+  },
+  {
+    "scene": "TwoHouses",
+    "title": "Two houses, two denominators",
+    "text": "Consider the composition of Parliament. The House of Representatives has a constitutional capacity of two hundred and seventy five: one hundred and sixty five constituency seats, plus one hundred and ten proportional seats. The National Assembly has fifty nine: fifty six elected and three nominated. These sums are checked in Lean. Capacity is different from the number of members currently holding office."
+  },
+  {
+    "scene": "Threshold",
+    "title": "Where does the last vote land?",
+    "text": "For the pilot reading of Article two hundred and seventy four, apply the two thirds condition to each House. If a is the number of yes votes and n is current membership, three times a must be at least two times n. With all seats occupied, the smallest passing counts are one hundred and eighty four, and forty. One vote less fails in either House."
+  },
+  {
+    "scene": "PoolingTrap",
+    "title": "A tempting shortcut fails",
+    "text": "Now try a tempting shortcut: pool both Houses together. Two hundred votes in the larger House, and twenty three in the smaller House, produce two hundred and twenty three votes out of three hundred and thirty four. The pooled test passes. But twenty three is below forty, so the per House model rejects it. This is a mistake in the shortcut, not a discovered flaw in Nepal's Constitution."
+  },
+  {
+    "scene": "ProofBoundary",
+    "title": "Make the checker earn trust",
+    "text": "A useful checker must reject wrong answers. We deliberately ask it to accept a missing article, an impossible vote count, and a wrong seat total. Those claims fail to compile. The successful theorems also receive an axiom audit. Yet the voting condition is only one part of amendment procedure. Provincial consent, constitutional limits, deadlines, and authentication still need separate treatment."
+  },
+  {
+    "scene": "CorpusGate",
+    "title": "From proof to a trustworthy corpus",
+    "text": "Finally, connect the proof back to a training example. Keep the quotation, source page, interpretation, theorem, and review status together. Research examples can be inspected now. Approved training examples remain behind bilingual and legal review. This is an end to end foundation: a complete article index, a small checked semantic pilot, and a visible path toward a richer Nepali constitutional corpus."
+  }
 ]

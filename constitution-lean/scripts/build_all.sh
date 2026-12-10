@@ -8,8 +8,7 @@ if [ ! -x .tooling/video-venv/bin/python ]; then
 fi
 uv pip install --python .tooling/video-venv/bin/python -r demo/requirements.txt
 python3 demo/build_explorer.py
-if [ ! -f demo/audio/ConstitutionMap.wav ]; then
-  python3 demo/synthesize_gemini.py
-fi
+python3 demo/build_singlefile.py
+python3 demo/synthesize_gemini.py
 .tooling/video-venv/bin/python demo/render.py
 .tooling/video-venv/bin/python demo/inspect_video.py

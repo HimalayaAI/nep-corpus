@@ -12,33 +12,39 @@
     "duration": 32.233333
   },
   {
+    "scene": "BilingualEvidence",
+    "title": "Two languages, separate witnesses",
+    "start": 60.0,
+    "duration": 38.366667
+  },
+  {
     "scene": "TwoHouses",
     "title": "Two houses, two denominators",
-    "start": 60.0,
+    "start": 98.367,
     "duration": 30.366667
   },
   {
     "scene": "Threshold",
     "title": "Where does the last vote land?",
-    "start": 90.367,
+    "start": 128.733,
     "duration": 30.166667
   },
   {
     "scene": "PoolingTrap",
     "title": "A tempting shortcut fails",
-    "start": 120.533,
+    "start": 158.9,
     "duration": 30.333333
   },
   {
     "scene": "ProofBoundary",
     "title": "Make the checker earn trust",
-    "start": 150.867,
+    "start": 189.233,
     "duration": 33.2
   },
   {
     "scene": "CorpusGate",
     "title": "From proof to a trustworthy corpus",
-    "start": 184.067,
+    "start": 222.433,
     "duration": 34.0
   }
 ]

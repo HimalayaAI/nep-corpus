@@ -24,8 +24,7 @@ We inspected its model; we did not build or independently validate its reported 
 Cloned in full at a pinned shallow revision. Useful ideas include amendment replay,
 source-backed quotations and mutation testing. Its README describes 2,955 rejected
 mutations of amendment history, rather than 2,955 proven constitutional errors.
-It uses core Lean without Mathlib. License: Apache-2.0. Its Indian legal assumptions
-are not imported into the Nepal model. We did not build its whole proof corpus.
+Its source quotes, rule coverage checks, and formal text-editing examples inspected here use English text; the cloned data has no Hindi provision/quotation field or Hindi source edition. We make no claim that the website offers no translation. It uses core Lean without Mathlib. License: Apache-2.0. Its Indian legal assumptions are not imported into the Nepal model. We did not build its whole proof corpus.
 
 Direct X fetching failed in the web tool. Post text was recovered through the
 FxTwitter API; repository contents, rather than post claims, guided implementation.
@@ -39,6 +38,35 @@ The linked post is a visualization/claim, with no reusable legal library in its 
 The archival repository explicitly describes a *claimed* proof. We did not audit
 that mathematical result or clone its enormous unrelated proof corpus. It is visual
 inspiration for presenting dependencies, not a dependency or evidence for this project.
+
+
+## Canadian federal law
+
+- Repository: https://github.com/richardsondx/lean-canadian-law
+- X post: https://x.com/RichardsonDx/status/2130363393156739131
+
+Shallow-cloned locally at the revision recorded in the manifest; MIT license. Its
+corpus is explicitly bilingual English/French, parsed from official LIMS XML, with
+provisions and reference links kept separately by language. The methodology separates
+structural facts, kernel-proved reference checks, and executable heuristics, and warns
+that a discovered candidate is not automatically a legal defect. Its proof style stores
+an index position with each reference and checks the target at that position instead of
+performing an expensive whole-list search. This is useful for the next Nepal reference
+checker.
+
+The pasted Income Tax Act pilot gives each rule a provision/section label, kind, actor,
+plain-language statement, conditions, overrides, and an exact source quotation. The
+Lean file says it is generated from hand-encoded rule data and should not be edited
+manually. The pilot also states coverage gaps in the rule text—for example, its s. 8(1)
+entry models the chapeau but excludes the listed deductions—so a rule count cannot be
+mistaken for complete provision coverage. For Nepal, retain Nepali and English
+quotations separately with their own witness/page locators, generate Lean from reviewed
+source data, and expose coverage and uncertainty instead of treating an English
+paraphrase as the source itself.
+
+The Canadian repository also uses independent model-family review and records
+corrections to previously published counts. We will use that as a traceability and
+quality-control reference, not as a substitute for Nepali legal and bilingual review.
 
 ## Nepal sources
 
