@@ -6,6 +6,8 @@ __pycache__/
 
 # Data and benchmarks folders
 data/
+!constitution-lean/data/
+!constitution-lean/data/**
 
 # Environments
 .env

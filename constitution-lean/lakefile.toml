@@ -1,0 +1,6 @@
+name = "nepalConstitution"
+version = "0.1.0"
+defaultTargets = ["NepalConstitution"]
+
+[[lean_lib]]
+name = "NepalConstitution"

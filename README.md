@@ -189,6 +189,10 @@ For the benchmark-safe multilingual Nepali SFT compiler and Colab commands, see
 Packaged Hugging Face, Kaggle, ASR, OCR, and SFT datasets use the separate
 [dataset compiler](docs/DATASET_COMPILER.md), not the URL scraper coordinator.
 
+## Constitutional Ontology
+
+The [Nepal Constitution Lean project](constitution-lean/README.md) is the first instrument in a reusable legal ontology for Nepali AI training data. It links versioned source witnesses, provisions, cross-reference candidates, formal model claims, evidence, and human review gates. Its Constitution pilot includes Lean-checked models, review-gated corpus exports, and a narrated animation demo. The ontology is independent of the scraper pipeline.
+
 ## License
 
 MIT

@@ -1,0 +1,44 @@
+[
+  {
+    "scene": "ConstitutionMap",
+    "title": "A constitution as a structured object",
+    "start": 0,
+    "duration": 27.766667
+  },
+  {
+    "scene": "EvidenceToModel",
+    "title": "From source to proposition",
+    "start": 27.767,
+    "duration": 32.233333
+  },
+  {
+    "scene": "TwoHouses",
+    "title": "Two houses, two denominators",
+    "start": 60.0,
+    "duration": 30.366667
+  },
+  {
+    "scene": "Threshold",
+    "title": "Where does the last vote land?",
+    "start": 90.367,
+    "duration": 30.166667
+  },
+  {
+    "scene": "PoolingTrap",
+    "title": "A tempting shortcut fails",
+    "start": 120.533,
+    "duration": 30.333333
+  },
+  {
+    "scene": "ProofBoundary",
+    "title": "Make the checker earn trust",
+    "start": 150.867,
+    "duration": 33.2
+  },
+  {
+    "scene": "CorpusGate",
+    "title": "From proof to a trustworthy corpus",
+    "start": 184.067,
+    "duration": 34.0
+  }
+]

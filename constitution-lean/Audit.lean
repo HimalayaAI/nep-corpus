@@ -1,0 +1,24 @@
+import NepalConstitution
+#print axioms NepalConstitution.article_count
+#print axioms NepalConstitution.article_numbering
+#print axioms NepalConstitution.article_ids_unique
+#print axioms NepalConstitution.part_bounds
+#print axioms NepalConstitution.schedule_numbering
+#print axioms NepalConstitution.pilot_citations_resolve
+#print axioms NepalConstitution.inconsistent_effect_void
+#print axioms NepalConstitution.death_penalty_law_not_permitted
+#print axioms NepalConstitution.representatives_composition
+#print axioms NepalConstitution.assembly_composition
+#print axioms NepalConstitution.representatives_threshold
+#print axioms NepalConstitution.representatives_one_short
+#print axioms NepalConstitution.assembly_threshold
+#print axioms NepalConstitution.assembly_one_short
+#print axioms NepalConstitution.passing_votes
+#print axioms NepalConstitution.combined_count_is_insufficient
+#print axioms NepalConstitution.representatives_minimum
+#print axioms NepalConstitution.assembly_minimum
+#print axioms NepalConstitution.vacancy_scenario
+#print axioms NepalConstitution.cannot_amend_protected_clause
+#print axioms NepalConstitution.explicit_reference_targets_exist
+#print axioms NepalConstitution.nonexistent_article_rejected
+#print axioms NepalConstitution.nonexistent_schedule_rejected

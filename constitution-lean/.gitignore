@@ -1,0 +1,15 @@
+.lake/
+.tooling/
+references/*/
+data/source/*.pdf
+data/source/*.txt
+tmp/
+__pycache__/
+demo/audio/
+demo/media/
+demo/concat.txt
+output/*preview*
+output/*.mp4
+output/*.jpg
+output/*.png
+output/render.log

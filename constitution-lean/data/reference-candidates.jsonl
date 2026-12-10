@@ -1,0 +1,98 @@
+{"source": "np.const.2072.art.8", "target_kind": "schedule", "target": 1, "mention": "Schedule-1", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.9", "target_kind": "schedule", "target": 2, "mention": "Schedule-2", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.9", "target_kind": "schedule", "target": 3, "mention": "Schedule-3", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.46", "target_kind": "article", "target": 133, "mention": "Article 133", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.56", "target_kind": "schedule", "target": 4, "mention": "Schedule- 4", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.57", "target_kind": "schedule", "target": 5, "mention": "Schedule-5", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.57", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.57", "target_kind": "schedule", "target": 7, "mention": "Schedule-7", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.57", "target_kind": "schedule", "target": 8, "mention": "Schedule-8", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.57", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.65", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.68", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.77", "target_kind": "article", "target": 100, "mention": "Article 100", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.78", "target_kind": "article", "target": 76, "mention": "Article 76", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.84", "target_kind": "article", "target": 87, "mention": "Article 87", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.84", "target_kind": "article", "target": 86, "mention": "Article 86", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.89", "target_kind": "article", "target": 87, "mention": "Article 87", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.90", "target_kind": "article", "target": 87, "mention": "Article 87", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.100", "target_kind": "article", "target": 76, "mention": "Article 76", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.102", "target_kind": "article", "target": 88, "mention": "Article 88", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.109", "target_kind": "schedule", "target": 5, "mention": "Schedule-5", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.109", "target_kind": "schedule", "target": 7, "mention": "Schedule-7", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.109", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.113", "target_kind": "article", "target": 111, "mention": "Article 111", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.117", "target_kind": "article", "target": 124, "mention": "Article 124", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.122", "target_kind": "article", "target": 119, "mention": "Article 119", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.123", "target_kind": "article", "target": 119, "mention": "Article 119", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.131", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.137", "target_kind": "article", "target": 133, "mention": "Article 133", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.137", "target_kind": "article", "target": 133, "mention": "Article 133", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.152", "target_kind": "article", "target": 127, "mention": "Article 127", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.162", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.162", "target_kind": "schedule", "target": 7, "mention": "Schedule-7", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.162", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.169", "target_kind": "article", "target": 188, "mention": "Article 188", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.170", "target_kind": "article", "target": 168, "mention": "Article 168", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.176", "target_kind": "article", "target": 178, "mention": "Article 178", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.180", "target_kind": "article", "target": 178, "mention": "Article 178", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.181", "target_kind": "article", "target": 178, "mention": "Article 178", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.188", "target_kind": "article", "target": 168, "mention": "Article 168", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.190", "target_kind": "article", "target": 179, "mention": "Article 179", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.197", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.197", "target_kind": "schedule", "target": 7, "mention": "Schedule-7", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.197", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.201", "target_kind": "article", "target": 199, "mention": "Article 199", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.205", "target_kind": "article", "target": 212, "mention": "Article 212", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.210", "target_kind": "article", "target": 207, "mention": "Article 207", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.211", "target_kind": "article", "target": 207, "mention": "Article 207", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.214", "target_kind": "schedule", "target": 8, "mention": "Schedule-8", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.214", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.215", "target_kind": "article", "target": 222, "mention": "Article 222", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.216", "target_kind": "article", "target": 223, "mention": "Article 223", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.221", "target_kind": "schedule", "target": 8, "mention": "Schedule-8", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.221", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.222", "target_kind": "article", "target": 215, "mention": "Article 215", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.223", "target_kind": "article", "target": 216, "mention": "Article 216", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.226", "target_kind": "schedule", "target": 8, "mention": "Schedule-8", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.226", "target_kind": "schedule", "target": 9, "mention": "Schedule-9", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.231", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.232", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.237", "target_kind": "article", "target": 137, "mention": "Article 137", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.238", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.239", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.240", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.242", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.243", "target_kind": "article", "target": 154, "mention": "Article 154", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.245", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.248", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.250", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.252", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.255", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.258", "target_kind": "article", "target": 101, "mention": "Article 101", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.269", "target_kind": "article", "target": 17, "mention": "Article 17", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.270", "target_kind": "article", "target": 269, "mention": "Article 269", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.271", "target_kind": "article", "target": 269, "mention": "Article 269", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.271", "target_kind": "article", "target": 269, "mention": "Article 269", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 16, "mention": "Article 16", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 17, "mention": "Article 17", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 18, "mention": "Article 18", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 19, "mention": "Article 19", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 26, "mention": "Article 26", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 36, "mention": "Article 36", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 40, "mention": "Article 40", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.273", "target_kind": "article", "target": 46, "mention": "Article 46", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.274", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.286", "target_kind": "article", "target": 84, "mention": "Article 84", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.289", "target_kind": "article", "target": 11, "mention": "Article 11", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.295", "target_kind": "article", "target": 56, "mention": "Article 56", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.295", "target_kind": "article", "target": 56, "mention": "Article 56", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.296", "target_kind": "schedule", "target": 6, "mention": "Schedule-6", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.297", "target_kind": "article", "target": 296, "mention": "Article 296", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.297", "target_kind": "article", "target": 296, "mention": "Article 296", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.297", "target_kind": "article", "target": 62, "mention": "Article 62", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.297", "target_kind": "article", "target": 62, "mention": "Article 62", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.297", "target_kind": "article", "target": 296, "mention": "Article 296", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.298", "target_kind": "article", "target": 296, "mention": "Article 296", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.299", "target_kind": "article", "target": 296, "mention": "Article 296", "status": "candidate-unreviewed", "target_in_snapshot": true}
+{"source": "np.const.2072.art.300", "target_kind": "article", "target": 139, "mention": "Article 139", "status": "candidate-unreviewed", "target_in_snapshot": true}

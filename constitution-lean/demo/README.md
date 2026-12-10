@@ -1,0 +1,46 @@
+# Animated constitutional explainer
+
+An original mathematical explainer made with **Manim Community**, using dark
+surfaces, evolving diagrams, colored quantities and counterexamples. It does not
+reuse 3Blue1Brown artwork, characters, narration or branding.
+
+The standalone `output/explorer.html` embeds the article snapshot and includes a
+current-membership voting simulator, article search, source links, annotations,
+and the final video player. Generate it with `python3 demo/build_explorer.py`.
+
+The movie uses the project's real `output/demo-data.json`, produced only after
+verification. Source code and narration are included. On-screen mathematical labels are
+part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Seven chapters explain the
+structure, source/model distinction, parliamentary composition, thresholds, a
+pooling counterexample, negative tests, and corpus review gates.
+
+## Reproduce
+
+After the Lean/data pipeline passes:
+
+```sh
+uv venv .tooling/video-venv
+uv pip install --python .tooling/video-venv/bin/python -r demo/requirements.txt
+.tooling/video-venv/bin/python demo/render.py --preview
+.tooling/video-venv/bin/python demo/render.py
+```
+
+The renderer needs FFmpeg, system fonts, and Manim's Cairo/Pango dependencies.
+Narration uses Gemini 3.8 Flash TTS with the Kore voice and a restrained
+documentary style. Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and run
+`python3 demo/synthesize_gemini.py`. The generated chapter WAVs are cached locally
+and ignored by Git. The API script is reproducible, but cached voice assets are not
+committed. You can supply replacement WAVs named for the seven scene classes. Narration is synthetic, not a human recording.
+The fonts used are Arial and Georgia, with Pango fallback for Devanagari. Install
+substitutes and adjust `label()` if reproducing on another OS.
+
+Outputs:
+
+- `output/constitution-demo.mp4`: 1920×1080, 30 fps, H.264 video, AAC Gemini narration, no caption overlay or subtitle stream, fast-start playback.
+- `output/chapters.json`: actual rendered start time and duration of each chapter.
+- `output/demo-contact-sheet.jpg`: visual inspection of the final movie.
+
+The proof count and example counts come from the current verified build. Any
+substantive changes to the model require rerunning verification and export before
+rendering. Thresholds and source/model caveats in the scenes are hand-authored
+explanations and should be updated if the interpretation changes.

@@ -1,0 +1,23 @@
+'NepalConstitution.article_count' does not depend on any axioms
+'NepalConstitution.article_numbering' does not depend on any axioms
+'NepalConstitution.article_ids_unique' does not depend on any axioms
+'NepalConstitution.part_bounds' does not depend on any axioms
+'NepalConstitution.schedule_numbering' does not depend on any axioms
+'NepalConstitution.pilot_citations_resolve' does not depend on any axioms
+'NepalConstitution.inconsistent_effect_void' does not depend on any axioms
+'NepalConstitution.death_penalty_law_not_permitted' does not depend on any axioms
+'NepalConstitution.representatives_composition' does not depend on any axioms
+'NepalConstitution.assembly_composition' does not depend on any axioms
+'NepalConstitution.representatives_threshold' does not depend on any axioms
+'NepalConstitution.representatives_one_short' does not depend on any axioms
+'NepalConstitution.assembly_threshold' does not depend on any axioms
+'NepalConstitution.assembly_one_short' does not depend on any axioms
+'NepalConstitution.passing_votes' does not depend on any axioms
+'NepalConstitution.combined_count_is_insufficient' does not depend on any axioms
+'NepalConstitution.representatives_minimum' depends on axioms: [propext, Quot.sound]
+'NepalConstitution.assembly_minimum' depends on axioms: [propext, Quot.sound]
+'NepalConstitution.vacancy_scenario' does not depend on any axioms
+'NepalConstitution.cannot_amend_protected_clause' does not depend on any axioms
+'NepalConstitution.explicit_reference_targets_exist' does not depend on any axioms
+'NepalConstitution.nonexistent_article_rejected' does not depend on any axioms
+'NepalConstitution.nonexistent_schedule_rejected' does not depend on any axioms
