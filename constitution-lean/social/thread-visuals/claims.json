@@ -1,0 +1,77 @@
+{
+  "aspect_ratio": "16:9",
+  "dimensions_px": [
+    1200,
+    675
+  ],
+  "source_commit": "d76a7b1592d26957779f29b11501792a826d0e84",
+  "guide": "social/THREAD_VISUALS.md",
+  "claims": {
+    "01-context-pilot": {
+      "facts": [
+        "308 English article records",
+        "23 Lean theorems checked",
+        "0 approved training records"
+      ],
+      "sources": [
+        "README.md",
+        "output/verification.json",
+        "output/demo-data.json"
+      ]
+    },
+    "02-structure-and-references": {
+      "facts": [
+        "308 articles",
+        "35 parts",
+        "9 schedule headings",
+        "98 candidates: 70 article and 28 schedule",
+        "all candidate targets exist in snapshot",
+        "exact source phrase and destination clause are not proved"
+      ],
+      "sources": [
+        "output/verification.json",
+        "data/reference-candidates.jsonl",
+        "NepalConstitution/References.lean"
+      ]
+    },
+    "03-bilingual-source-evidence": {
+      "facts": [
+        "English PDF has 202 pages",
+        "Nepali PDF has 219 pages",
+        "Nepali text-layer extraction errors quarantined",
+        "3 manually transcribed quote pairs, all pending review"
+      ],
+      "sources": [
+        "data/source-manifest.json",
+        "data/source-ne-manifest.json",
+        "data/nepali-pages.quarantine.jsonl",
+        "data/annotations.json"
+      ]
+    },
+    "04-two-houses-threshold": {
+      "facts": [
+        "184/275 and 40/59 are minimum passing counts at full capacity under pilot model",
+        "200/275 + 23/59 pooled sum passes but second house fails",
+        "other amendment steps out of scope"
+      ],
+      "sources": [
+        "NepalConstitution/Pilot.lean",
+        "data/annotations.json",
+        "output/verification.json"
+      ]
+    },
+    "05-review-gate": {
+      "facts": [
+        "7 research examples",
+        "0 approved training records",
+        "7 annotations pending review"
+      ],
+      "sources": [
+        "output/demo-data.json",
+        "data/annotations.json",
+        "output/training.approved.jsonl"
+      ]
+    }
+  },
+  "render_note": "SVG is editable vector source. PNG raster was rendered with local Chromium at native 1200×675. No image-generation model was used; all diagrams are generated from project data."
+}
