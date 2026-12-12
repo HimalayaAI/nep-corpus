@@ -1,8 +1,13 @@
 import NepalConstitution
+#print axioms NepalConstitution.flag_base_is_unit
+#print axioms NepalConstitution.flag_height_is_four_thirds_base
+#print axioms NepalConstitution.flag_first_mark_equals_base
+#print axioms NepalConstitution.flag_first_lines_are_perpendicular
 #print axioms NepalConstitution.article_count
 #print axioms NepalConstitution.article_numbering
 #print axioms NepalConstitution.article_ids_unique
 #print axioms NepalConstitution.part_bounds
+#print axioms NepalConstitution.article_84_is_in_part_8
 #print axioms NepalConstitution.schedule_numbering
 #print axioms NepalConstitution.pilot_citations_resolve
 #print axioms NepalConstitution.inconsistent_effect_void

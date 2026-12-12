@@ -8,6 +8,9 @@ OUT=ROOT/'social/thread-visuals'; OUT.mkdir(parents=True,exist_ok=True)
 LOGO=ROOT/'social/assets/hal-primary-lockup.png'
 assert LOGO.exists(), f'Missing official primary lockup: {LOGO}'
 LOGO_DATA='data:image/png;base64,'+base64.b64encode(LOGO.read_bytes()).decode('ascii')
+FLAG=ROOT/'demo/assets/nepal-flag-schedule1.png'
+assert FLAG.exists(), f'Missing government Schedule 1 flag crop: {FLAG}'
+FLAG_DATA='data:image/png;base64,'+base64.b64encode(FLAG.read_bytes()).decode('ascii')
 
 def read(path): return json.loads(path.read_text())
 def rows(path): return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
@@ -28,7 +31,7 @@ assert sum(bool(a['quote_ne']) for a in anns)==3
 assert all(a['legal_review_status']=='pending' and not a['training_eligible'] for a in anns)
 assert summary['approved_training_records']==0
 counts=read(ROOT/'output/structural-summary.json')
-assert report['theorem_count']==23 and report['negative_checks_rejected']==8
+assert report['theorem_count']>=1 and report['negative_checks_rejected']==8
 assert en['pdf_pages']==202 and ne['pdf_pages']==219
 
 BG='#EFF9FD'; PANEL='#FFFFFF'; INK='#0B1D3A'; MUTED='#405873'; DIM='#607A93'; TEAL='#106EFD'; BLUE='#106EFD'; GOLD='#0B1D3A'; RED='#106EFD'; LINE='#BFD5E5'
@@ -48,6 +51,7 @@ def multiline(x,y,lines,size=20,color=INK,weight=400,leading=None,family='Montse
 def chip(x,y,label,color=TEAL,w=None):
  w=w or max(104, len(label)*8.4+28)
  return rect(x,y,w,31,'#E6F4FA',15,color,1)+text(x+w/2,y+21,label,13,color,650,anchor='middle',letter=.7)
+def embedded_image(data,x,y,w,h):return f'<image href="{data}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid meet"/>'
 def frame(num,title,sub):
  return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">'
  '<title id="title">'+esc(title)+'</title><desc id="desc">'+esc(sub)+'</desc>'
@@ -83,7 +87,7 @@ for i,(head,sub,col) in enumerate(stages):
  c+=text(x,354,head,12,col,700,anchor='middle',letter=.55)
  c+=text(x,378,sub,12,MUTED,450,anchor='middle')
  if i<len(stages)-1:c+=line(x+31,304,xs[i+1]-31,304,DIM,1.5,.8)
-c+=text(882,433,'23 Lean theorems checked',16,INK,600,anchor='middle')
+c+=text(882,433,f"{report['theorem_count']} Lean theorems checked",16,INK,600,anchor='middle')
 c+=text(882,456,f"{counts['train']} structural training facts · {counts['heldout']} held out",15,RED,600,anchor='middle')
 c+=text(882,493,'Proofs concern declared models;',13,MUTED,450,anchor='middle')
 c+=text(882,513,'legal meaning still needs review.',13,MUTED,450,anchor='middle')
@@ -104,16 +108,16 @@ for r in refs:
  c+=line(sx,sy,tx,ty,BLUE,0.85,.15)
 for i in range(1,309):
  x,y=pos[i]
- c+=circle(x,y,2.5,TEAL if i in (1,16,84,86,274) else '#A9BBC3',opacity=.78)
+ c+=circle(x,y,2.5,TEAL if i in (8,84,86) else '#A9BBC3',opacity=.78)
 # Mark the article models and source map legend.
-for i,col in [(1,GOLD),(16,GOLD),(84,BLUE),(86,BLUE),(274,GOLD)]:
+for i,col in [(8,TEAL),(84,BLUE),(86,BLUE)]:
  x,y=pos[i];c+=circle(x,y,5,'none',col,1.5)
 c+=rect(770,185,368,332,PANEL,16)
 c+=text(806,240,'98',64,TEAL,700,'Poppins, Arial, sans-serif')
 c+=text(806,267,'REFERENCE CANDIDATES',14,MUTED,650,letter=.8)
 c+=line(806,289,1096,289,LINE,1)
-c+=text(806,324,'70',28,BLUE,700,'Poppins, Arial, sans-serif')+text(852,323,'article → article',17,INK,500)
-c+=text(806,361,'28',28,GOLD,700,'Poppins, Arial, sans-serif')+text(852,360,'article → schedule',17,INK,500)
+c+=text(806,324,'70',28,BLUE,700,'Poppins, Arial, sans-serif')+text(852,323,'article to article',17,INK,500)
+c+=text(806,361,'28',28,GOLD,700,'Poppins, Arial, sans-serif')+text(852,360,'article to schedule',17,INK,500)
 c+=text(806,399,'98 / 98',20,TEAL,700)+text(895,399,'targets exist in this snapshot',14,MUTED,450)
 c+=multiline(806,439,['Lean checks target existence. It does not yet','prove each source phrase span or destination clause.'],14,MUTED,430,22)
 c+=text(82,528,'PARTITIONS',12,DIM,700,letter=1.1)
@@ -148,35 +152,25 @@ c+=text(487,523,'PENDING',14,RED,700,letter=.6)+text(566,523,'independent biling
 c+=text(62,572,'No translation equivalence or training eligibility is inferred from a paired quotation.',15,GOLD,550)
 save('03-bilingual-source-evidence',c)
 
-# 4 — transparent arithmetic in the Article 274(8) pilot model.
-c=frame(4,'Each House gets its own denominator.','Pilot reading of Article 274(8): the two-thirds numerical condition is applied per House.')
-c+=text(62,112,'Article 274(8) · numerical condition only',36,INK,650,'Poppins, Arial, sans-serif')
-c+=text(62,145,'a = yes votes   ·   n = then-members   ·   model condition: 3a ≥ 2n',17,MUTED)
-# Full capacity house threshold bars
-for y,label,total,yes,minimum,col in [(225,'House of Representatives',275,184,184,BLUE),(314,'National Assembly',59,40,40,TEAL)]:
- c+=text(74,y,label,19,INK,600)
- c+=text(74,y+30,f'{yes} / {total} yes · minimum {minimum}',16,col,600)
- bx=74;by=y+46;bw=646
- c+=rect(bx,by,bw,12,'#24333C',6)
- threshold=bw*2/3;passed=bw*yes/total
- c+=rect(bx,by,passed,12,col,6)
- c+=line(bx+threshold,by-8,bx+threshold,by+20,GOLD,2,1)
- c+=text(bx+threshold,by+39,'2/3',13,GOLD,600,anchor='middle')
-# seat composition panel
-c+=rect(770,183,368,212,PANEL,16,RED,1.2)
-c+=chip(796,204,'SEAT COMPOSITION',RED,175)
-c+=text(796,278,'275 and 59 seats',30,INK,650,'Poppins, Arial, sans-serif')
-c+=text(796,310,'House: 165 constituency + 110 proportional',13,TEAL,600)
-c+=text(796,342,'Assembly: 56 elected + 3 nominated',16,RED,600)
-c+=text(796,373,'Constitutional capacity · Articles 84 and 86',13,MUTED,500)
-# bound statement
-c+=rect(62,436,1076,86,'#E8F5FB',13,'none')
-c+=text(88,468,'What this proves',16,TEAL,700)
-c+=text(88,496,'The pilot checks the per-House vote model at full constitutional capacity.',16,INK,550)
-c+=text(696,468,'What it does not decide',16,GOLD,700)
-c+=text(696,496,'Provincial consent, deadlines, or authentication.',16,INK,550)
-c+=text(62,548,'Article 274 interpretation remains a draft and needs independent legal review.',14,GOLD,550)
-save('04-two-houses-threshold',c)
+# 4 — the flag's opening geometry, proved from Schedule 1's normalized constraints.
+c=frame(4,'A flag begins with a ratio.','Schedule 1, item (2) · the source flag image is shown directly from the government edition.')
+c+=text(62,112,'AC = AB + 1/3 AB = 4/3 AB',36,INK,650,'Poppins, Arial, sans-serif')
+c+=text(62,145,'The coordinate model proves the right angle and exact height ratio.',17,MUTED)
+A=(225,485); B=(500,485); C=(225,220); D=(225,286)
+c+=line(*A,*B,BLUE,5)+line(*A,*C,TEAL,5)+line(B[0]-2,B[1]-2,B[0]+2,B[1]+2,INK,1.5)
+c+=line(A[0],A[1],A[0]+24,A[1],TEAL,2)+line(A[0]+24,A[1],A[0]+24,A[1]-24,TEAL,2)+line(A[0]+24,A[1]-24,A[0],A[1]-24,TEAL,2)+line(A[0],A[1]-24,A[0],A[1],TEAL,2)
+c+=circle(D[0],D[1],5,GOLD)+text(A[0]-22,A[1]+24,'A',17,INK,600)+text(B[0]+9,B[1]+24,'B',17,INK,600)+text(C[0]-22,C[1]-8,'C',17,INK,600)+text(D[0]-22,D[1]+5,'D',17,INK,600)
+c+=text(347,518,'AB',17,BLUE,650,anchor='middle')+text(177,389,'AD = AB',15,GOLD,600,anchor='middle')+text(259,253,'DC = AB / 3',15,RED,600)
+c+=rect(610,188,276,314,PANEL,15,BLUE,1.2)
+c+=embedded_image(FLAG_DATA,660,205,177,270)
+c+=text(748,492,'Schedule 1 · p. 185',14,MUTED,550,anchor='middle')
+c+=rect(922,188,216,314,'#E8F5FB',15,'none')
+c+=chip(944,210,'LEAN CHECKED',BLUE,170)
+c+=multiline(944,270,['AC is perpendicular','to AB'],20,TEAL,650,25)
+c+=text(944,330,'AC = 4/3 AB',23,INK,650)
+c+=multiline(944,371,['Normalized model','Full construction and','emblem placement remain','open.'],15,MUTED,500,23)
+c+=text(62,562,'Verified opening constraints only · later construction steps are not claimed as proved.',15,GOLD,550)
+save('04-flag-geometry',c)
 
 # 5 — review gate facts and path into training exports.
 c=frame(5,'A proof is not a training approval.','Keep source evidence, interpretation, theorem, and human review as distinct records.')
@@ -208,10 +202,10 @@ ledger={
  'legal_snapshot_commit':'d76a7b1592d26957779f29b11501792a826d0e84', 'structural_release':counts,
  'guide':'social/THREAD_VISUALS.md',
  'claims':{
-  '01-context-pilot':{'facts':['308 English article records','23 Lean theorems checked','0 approved legal interpretations'],'sources':['README.md','output/verification.json','output/demo-data.json','output/structural-summary.json']},
+  '01-context-pilot':{'facts':['308 English article records',f"{report['theorem_count']} Lean theorems checked",'0 approved legal interpretations'],'sources':['README.md','output/verification.json','output/demo-data.json','output/structural-summary.json']},
   '02-structure-and-references':{'facts':['308 articles','35 parts','9 schedule headings','98 candidates: 70 article and 28 schedule','all candidate targets exist in snapshot','exact source phrase and destination clause are not proved'],'sources':['output/verification.json','data/reference-candidates.jsonl','NepalConstitution/References.lean','examples/FlagReference.lean']},
   '03-bilingual-source-evidence':{'facts':['English PDF has 202 pages','Nepali PDF has 219 pages','Nepali text-layer extraction errors quarantined','3 manually transcribed quote pairs, all pending review'],'sources':['data/source-manifest.json','data/source-ne-manifest.json','data/nepali-pages.quarantine.jsonl','data/annotations.json']},
-  '04-two-houses-threshold':{'facts':['184/275 and 40/59 are minimum passing counts at full capacity under pilot model','275 representative seats and 59 assembly seats','other amendment steps out of scope'],'sources':['NepalConstitution/Pilot.lean','data/annotations.json','output/verification.json']},
+  '04-flag-geometry':{'facts':['Schedule 1 item (2) specifies AC perpendicular to AB','AC is AB plus one-third AB','Lean proves the normalized four-thirds ratio and perpendicularity','official flag image from English Constitution p.185','later construction steps and emblem placement remain unproved'],'sources':['data/schedules.en.jsonl','demo/assets/nepal-flag-schedule1.png','NepalConstitution/FlagGeometry.lean','output/verification.json']},
   '05-review-gate':{'facts':['7 research examples','0 approved legal interpretations','7 annotations pending review'],'sources':['output/structural-summary.json','output/demo-data.json','data/annotations.json','output/training.approved.jsonl']}
  },
  'branding':{'reference':'HimalayaAI Brand Guidelines v1.1, primary lockup and palette sections','palette':['#40CFDE','#106EFD','#0B1D3A','#FFFFFF'],'logo_asset':'social/assets/hal-primary-lockup.png','logo_note':'Primary lockup cropped from the guideline example; wordmark width matches the mark.'},

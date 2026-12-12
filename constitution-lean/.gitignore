@@ -15,4 +15,9 @@ output/*.png
 output/render.log
 !output/constitution-demo.mp4
 !output/constitution-demo-short.mp4
+!output/constitution-demo-himalaya.mp4
+!output/constitution-demo-short-himalaya.mp4
 !output/demo-poster.jpg
+!output/demo-poster-himalaya.jpg
+!output/demo-contact-sheet.jpg
+!output/demo-contact-sheet-himalaya.jpg

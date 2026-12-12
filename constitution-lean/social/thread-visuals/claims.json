@@ -18,7 +18,7 @@
     "01-context-pilot": {
       "facts": [
         "308 English article records",
-        "23 Lean theorems checked",
+        "28 Lean theorems checked",
         "0 approved legal interpretations"
       ],
       "sources": [
@@ -58,15 +58,18 @@
         "data/annotations.json"
       ]
     },
-    "04-two-houses-threshold": {
+    "04-flag-geometry": {
       "facts": [
-        "184/275 and 40/59 are minimum passing counts at full capacity under pilot model",
-        "275 representative seats and 59 assembly seats",
-        "other amendment steps out of scope"
+        "Schedule 1 item (2) specifies AC perpendicular to AB",
+        "AC is AB plus one-third AB",
+        "Lean proves the normalized four-thirds ratio and perpendicularity",
+        "official flag image from English Constitution p.185",
+        "later construction steps and emblem placement remain unproved"
       ],
       "sources": [
-        "NepalConstitution/Pilot.lean",
-        "data/annotations.json",
+        "data/schedules.en.jsonl",
+        "demo/assets/nepal-flag-schedule1.png",
+        "NepalConstitution/FlagGeometry.lean",
         "output/verification.json"
       ]
     },

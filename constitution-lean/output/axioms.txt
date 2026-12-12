@@ -1,7 +1,12 @@
+'NepalConstitution.flag_base_is_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NepalConstitution.flag_height_is_four_thirds_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NepalConstitution.flag_first_mark_equals_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NepalConstitution.flag_first_lines_are_perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NepalConstitution.article_count' does not depend on any axioms
 'NepalConstitution.article_numbering' does not depend on any axioms
 'NepalConstitution.article_ids_unique' does not depend on any axioms
 'NepalConstitution.part_bounds' does not depend on any axioms
+'NepalConstitution.article_84_is_in_part_8' does not depend on any axioms
 'NepalConstitution.schedule_numbering' does not depend on any axioms
 'NepalConstitution.pilot_citations_resolve' does not depend on any axioms
 'NepalConstitution.inconsistent_effect_void' does not depend on any axioms

@@ -10,14 +10,14 @@
     "text": "Every claim begins with a source. We preserve government published English and Nepali documents, identify their exact bytes, and keep page references. The Nepali PDF looks correct, but its extracted text contains character errors. That text stays in quarantine. A legal interpretation becomes an explicit model. A proof checks the model; it does not certify the translation or the interpretation."
   },
   {
-    "scene": "ProhibitionExample",
-    "title": "From Article 16 to a Lean proof",
-    "text": "Article sixteen, clause two, prohibits making a law that provides for the death penalty. To model this one prohibition, we supply one fact about a proposed law. Does it provide for the death penalty? In our Lean definition, the proposal passes this rule only when that input is false. Now suppose the answer is true. Substituting true into the definition gives true equals false. Lean can prove that equality is impossible. That proves the proposal fails this rule under the stated assumption. A reader must still decide what the proposed law provides for."
+    "scene": "StructuralFact",
+    "title": "A source fact becomes a theorem",
+    "text": "Here is a neutral structural fact. Article eighty four is titled Composition of the House of Representatives. The official English edition places it in Part Eight, Federal Legislature. The source index records that relationship. In Lean, the proposition says Article eighty four is in Part Eight. The kernel checks the finite record. This confirms the structure we encoded; it does not interpret the article or establish whether the underlying source is legally authoritative."
   },
   {
     "scene": "FlagWitness",
     "title": "Where do you draw the flag?",
-    "text": "Where does Nepal's Constitution tell you how to draw the national flag? Article eight, clause two, points to Schedule One. Try changing the answer to Schedule Two. Both schedules exist, so checking the destination alone misses the mistake. Lean checks the recorded link from Article Eight. It finds Schedule One, and rejects the altered link to Schedule Two. The citation in the government English edition lets you check the answer yourself."
+    "text": "Article 8(2) in the Government English edition says: The method of drawing out the flag and other particulars relating thereto shall be as provided for in Schedule One. Lean checks that reference and rejects Schedule Two. Now follow the opening construction. Begin with a horizontal segment from point A to point B. At A, draw a perpendicular segment to point C. Its length is four thirds of the first segment. Mark D so the segment from A to D equals the first segment, then connect B to D. Lean proves the normalized base, right angle, four-thirds height ratio, and first mark. The official Schedule One image shows the complete flag. The remaining construction steps are not yet formalized."
   },
   {
     "scene": "TwoHouses",
@@ -25,14 +25,14 @@
     "text": "Consider the composition of Parliament. The House of Representatives has a constitutional capacity of two hundred and seventy five: one hundred and sixty five constituency seats, plus one hundred and ten proportional seats. The National Assembly has fifty nine: fifty six elected and three nominated. These sums are checked in Lean. Capacity is different from the number of members currently holding office."
   },
   {
-    "scene": "Threshold",
-    "title": "Where does the last vote land?",
-    "text": "For the pilot reading of Article two hundred and seventy four, apply the two thirds condition to each House. If a is the number of yes votes and n is current membership, three times a must be at least two times n. With all seats occupied, the smallest passing counts are one hundred and eighty four, and forty. One vote less fails in either House."
+    "scene": "FlagRatio",
+    "title": "Why is AC four-thirds of AB?",
+    "text": "For this step of Schedule One, take A B as the unit base. A C is perpendicular to A B and equals A B plus one third of A B. Add the lengths: one plus one third equals four thirds. Lean checks this relation in a normalized coordinate model. It does not yet prove the complete flag construction or the placement of its emblems."
   },
   {
     "scene": "ProofBoundary",
     "title": "Make the checker earn trust",
-    "text": "A useful checker must reject wrong answers. We deliberately ask it to accept a missing article, an impossible vote count, and a wrong seat total. Those claims fail to compile. The successful theorems also receive an axiom audit. Yet the voting condition is only one part of amendment procedure. Provincial consent, constitutional limits, deadlines, and authentication still need separate treatment."
+    "text": "A checker is useful when it rejects false statements. We ask Lean to accept an article beyond the three hundred and eight articles, a wrong article count, and an incorrect seat sum. Each claim fails in the kernel. The successful theorems receive an axiom audit. These are structural checks, not legal interpretations. The legal examples still need independent source and domain review."
   },
   {
     "scene": "StructuralRelease",

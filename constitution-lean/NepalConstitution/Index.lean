@@ -323,5 +323,6 @@ theorem article_count : articles.length = 308 := by decide +kernel
 theorem article_numbering : articles.map ArticleRecord.number = List.range' 1 308 := by decide +kernel
 theorem article_ids_unique : (articles.map ArticleRecord.number).Nodup := by decide +kernel
 theorem part_bounds : articles.all (fun a => decide (1 ≤ a.part ∧ a.part ≤ 35)) = true := by decide +kernel
+theorem article_84_is_in_part_8 : articles.any (fun a => a.number == 84 && a.part == 8) = true := by decide +kernel
 theorem schedule_numbering : schedules = List.range' 1 9 := by decide +kernel
 end NepalConstitution
