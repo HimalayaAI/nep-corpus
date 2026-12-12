@@ -12,39 +12,39 @@
     "duration": 32.233333
   },
   {
-    "scene": "BilingualEvidence",
-    "title": "Two languages, separate witnesses",
+    "scene": "ProhibitionExample",
+    "title": "From Article 16 to a Lean proof",
     "start": 60.0,
-    "duration": 38.366667
+    "duration": 41.633333
   },
   {
     "scene": "FlagWitness",
     "title": "Where do you draw the flag?",
-    "start": 98.367,
-    "duration": 33.366667
+    "start": 101.633,
+    "duration": 33.366016
+  },
+  {
+    "scene": "TwoHouses",
+    "title": "Two houses, two denominators",
+    "start": 134.999,
+    "duration": 30.366667
   },
   {
     "scene": "Threshold",
     "title": "Where does the last vote land?",
-    "start": 131.733,
+    "start": 165.366,
     "duration": 30.166667
-  },
-  {
-    "scene": "PoolingTrap",
-    "title": "A tempting shortcut fails",
-    "start": 161.9,
-    "duration": 30.333333
   },
   {
     "scene": "ProofBoundary",
     "title": "Make the checker earn trust",
-    "start": 192.233,
+    "start": 195.533,
     "duration": 33.2
   },
   {
     "scene": "StructuralRelease",
     "title": "What can we train on?",
-    "start": 225.433,
+    "start": 228.733,
     "duration": 32.433333
   }
 ]

@@ -11,7 +11,9 @@ The self-contained `output/nepal-constitution-demo.html` embeds the indexed arti
 
 The movie uses the project's real `output/demo-data.json`, produced only after
 verification. Source code and narration are included. On-screen mathematical labels are
-part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Eight chapters explain the structure, source/model distinction, a pending English/Nepali quotation pair, the Article 8 flag citation and its Schedule 2 counterexample, thresholds, a pooling counterexample, negative tests, and the structural training and held-out splits.
+part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Eight chapters explain the structure, source/model distinction, a worked Article 16(2) prohibition proof, the Article 8 flag citation and its Schedule 2 counterexample, parliamentary seats and amendment vote thresholds, negative tests, and the structural training and held-out splits.
+
+The visual sequence takes methodological cues from [Leanvidhan](https://leanvidhan.kuber.studio/): keep an exact source phrase beside its explicit model, animate a concrete change or counterexample through the checker, and distinguish checked propositions from human interpretation. All Nepal scenes and graphics are original. Motion is used to reveal the steps in each example, not as decoration: seats fill by category, votes cross a per-House threshold, a wrong citation edge is rejected, and the training/evaluation split grows as separate tasks.
 
 ## Reproduce
 
@@ -44,4 +46,4 @@ substantive changes to the model require rerunning verification and export befor
 rendering. Thresholds and source/model caveats in the scenes are hand-authored
 explanations and should be updated if the interpretation changes.
 
-The release includes a short social cut at `output/constitution-demo-short.mp4` combining the flag citation challenge and the structural training results. Both release MP4s are tracked so they can be downloaded without local speech credentials.
+The release includes a short social cut at `output/constitution-demo-short.mp4` combining the flag citation challenge, seats, amendment votes and structural training results. Both release MP4s are tracked so they can be downloaded without local speech credentials.

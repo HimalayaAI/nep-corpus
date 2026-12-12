@@ -162,13 +162,13 @@ for y,label,total,yes,minimum,col in [(225,'House of Representatives',275,184,18
  c+=rect(bx,by,passed,12,col,6)
  c+=line(bx+threshold,by-8,bx+threshold,by+20,GOLD,2,1)
  c+=text(bx+threshold,by+39,'2/3',13,GOLD,600,anchor='middle')
-# pooling trap panel
+# seat composition panel
 c+=rect(770,183,368,212,PANEL,16,RED,1.2)
-c+=chip(796,204,'POOLING SHORTCUT',RED,175)
-c+=text(796,278,'200 + 23 = 223',30,INK,650,'Poppins, Arial, sans-serif')
-c+=text(796,310,'223 / 334 ≥ 2/3  → pooled pass',16,TEAL,600)
-c+=text(796,342,'23 / 59 < 40 / 59  → House fails',16,RED,600)
-c+=text(796,373,'A model counterexample—not a legal defect.',13,MUTED,500)
+c+=chip(796,204,'SEAT COMPOSITION',RED,175)
+c+=text(796,278,'275 and 59 seats',30,INK,650,'Poppins, Arial, sans-serif')
+c+=text(796,310,'House: 165 constituency + 110 proportional',13,TEAL,600)
+c+=text(796,342,'Assembly: 56 elected + 3 nominated',16,RED,600)
+c+=text(796,373,'Constitutional capacity · Articles 84 and 86',13,MUTED,500)
 # bound statement
 c+=rect(62,436,1076,86,'#E8F5FB',13,'none')
 c+=text(88,468,'What this proves',16,TEAL,700)
@@ -211,7 +211,7 @@ ledger={
   '01-context-pilot':{'facts':['308 English article records','23 Lean theorems checked','0 approved legal interpretations'],'sources':['README.md','output/verification.json','output/demo-data.json','output/structural-summary.json']},
   '02-structure-and-references':{'facts':['308 articles','35 parts','9 schedule headings','98 candidates: 70 article and 28 schedule','all candidate targets exist in snapshot','exact source phrase and destination clause are not proved'],'sources':['output/verification.json','data/reference-candidates.jsonl','NepalConstitution/References.lean','examples/FlagReference.lean']},
   '03-bilingual-source-evidence':{'facts':['English PDF has 202 pages','Nepali PDF has 219 pages','Nepali text-layer extraction errors quarantined','3 manually transcribed quote pairs, all pending review'],'sources':['data/source-manifest.json','data/source-ne-manifest.json','data/nepali-pages.quarantine.jsonl','data/annotations.json']},
-  '04-two-houses-threshold':{'facts':['184/275 and 40/59 are minimum passing counts at full capacity under pilot model','200/275 + 23/59 pooled sum passes but second house fails','other amendment steps out of scope'],'sources':['NepalConstitution/Pilot.lean','data/annotations.json','output/verification.json']},
+  '04-two-houses-threshold':{'facts':['184/275 and 40/59 are minimum passing counts at full capacity under pilot model','275 representative seats and 59 assembly seats','other amendment steps out of scope'],'sources':['NepalConstitution/Pilot.lean','data/annotations.json','output/verification.json']},
   '05-review-gate':{'facts':['7 research examples','0 approved legal interpretations','7 annotations pending review'],'sources':['output/structural-summary.json','output/demo-data.json','data/annotations.json','output/training.approved.jsonl']}
  },
  'branding':{'reference':'HimalayaAI Brand Guidelines v1.1, primary lockup and palette sections','palette':['#40CFDE','#106EFD','#0B1D3A','#FFFFFF'],'logo_asset':'social/assets/hal-primary-lockup.png','logo_note':'Primary lockup cropped from the guideline example; wordmark width matches the mark.'},

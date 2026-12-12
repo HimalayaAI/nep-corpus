@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check final media streams and extract reproducible visual inspection artifacts."""
 import json, subprocess
+from fractions import Fraction
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
@@ -9,7 +10,8 @@ meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams',
 v=next(s for s in meta['streams'] if s['codec_type']=='video')
 a=next(s for s in meta['streams'] if s['codec_type']=='audio')
 assert (v['width'],v['height'])==(1920,1080)
-assert v['codec_name']=='h264' and v['avg_frame_rate']=='30/1'
+assert v['codec_name']=='h264' and v['r_frame_rate']=='30/1'
+assert abs(float(Fraction(v['avg_frame_rate']))-30)<.01
 assert a['codec_name']=='aac'
 assert not any(s['codec_type']=='subtitle' for s in meta['streams'])
 chapters=json.loads((ROOT/'output/chapters.json').read_text())
@@ -33,7 +35,7 @@ for i,(im,c) in enumerate(zip(frames,chapters)):
     draw.text((x+15,y+h+10),f'{i+1:02d}  {c["title"]}',font=font,fill='#405873')
 sheet.save(ROOT/'output/demo-contact-sheet.jpg',quality=93)
 report={'duration_seconds':float(meta['format']['duration']),'width':v['width'],'height':v['height'],
-        'fps':v['avg_frame_rate'],'video_codec':v['codec_name'],'audio_codec':a['codec_name'],
+        'fps':v['r_frame_rate'],'average_fps':float(Fraction(v['avg_frame_rate'])),'video_codec':v['codec_name'],'audio_codec':a['codec_name'],
         'subtitle_streams':0,'chapters':len(chapters),
         'full_decode':'passed','narration':'Gemini 3.8 Flash TTS, Kore voice',
         'branding':'HimalayaAI primary lockup; white-to-blue gradient; navy and brand-blue palette',

@@ -61,7 +61,7 @@
     "04-two-houses-threshold": {
       "facts": [
         "184/275 and 40/59 are minimum passing counts at full capacity under pilot model",
-        "200/275 + 23/59 pooled sum passes but second house fails",
+        "275 representative seats and 59 assembly seats",
         "other amendment steps out of scope"
       ],
       "sources": [

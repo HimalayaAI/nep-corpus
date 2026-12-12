@@ -10,9 +10,9 @@
     "text": "Every claim begins with a source. We preserve government published English and Nepali documents, identify their exact bytes, and keep page references. The Nepali PDF looks correct, but its extracted text contains character errors. That text stays in quarantine. A legal interpretation becomes an explicit model. A proof checks the model; it does not certify the translation or the interpretation."
   },
   {
-    "scene": "BilingualEvidence",
-    "title": "Two languages, separate witnesses",
-    "text": "To make the training context comprehensive, Nepali and English need to travel together, each tied to its own source edition and page. Here Article 1 appears in an English government consolidation and a Nepali quotation transcribed from the official page image. The Nepali PDF renders correctly, but its text extraction is unreliable. There are only three hand-transcribed quote pairs in this pilot, and they still need independent bilingual and legal review. We do not treat the two strings as a verified equivalent translation yet."
+    "scene": "ProhibitionExample",
+    "title": "From Article 16 to a Lean proof",
+    "text": "Article sixteen, clause two, prohibits making a law that provides for the death penalty. To model this one prohibition, we supply one fact about a proposed law. Does it provide for the death penalty? In our Lean definition, the proposal passes this rule only when that input is false. Now suppose the answer is true. Substituting true into the definition gives true equals false. Lean can prove that equality is impossible. That proves the proposal fails this rule under the stated assumption. A reader must still decide what the proposed law provides for."
   },
   {
     "scene": "FlagWitness",
@@ -20,14 +20,14 @@
     "text": "Where does Nepal's Constitution tell you how to draw the national flag? Article eight, clause two, points to Schedule One. Try changing the answer to Schedule Two. Both schedules exist, so checking the destination alone misses the mistake. Lean checks the recorded link from Article Eight. It finds Schedule One, and rejects the altered link to Schedule Two. The citation in the government English edition lets you check the answer yourself."
   },
   {
+    "scene": "TwoHouses",
+    "title": "Two houses, two denominators",
+    "text": "Consider the composition of Parliament. The House of Representatives has a constitutional capacity of two hundred and seventy five: one hundred and sixty five constituency seats, plus one hundred and ten proportional seats. The National Assembly has fifty nine: fifty six elected and three nominated. These sums are checked in Lean. Capacity is different from the number of members currently holding office."
+  },
+  {
     "scene": "Threshold",
     "title": "Where does the last vote land?",
     "text": "For the pilot reading of Article two hundred and seventy four, apply the two thirds condition to each House. If a is the number of yes votes and n is current membership, three times a must be at least two times n. With all seats occupied, the smallest passing counts are one hundred and eighty four, and forty. One vote less fails in either House."
-  },
-  {
-    "scene": "PoolingTrap",
-    "title": "A tempting shortcut fails",
-    "text": "Now try a tempting shortcut: pool both Houses together. Two hundred votes in the larger House, and twenty three in the smaller House, produce two hundred and twenty three votes out of three hundred and thirty four. The pooled test passes. But twenty three is below forty, so the per House model rejects it. This is a mistake in the shortcut, not a discovered flaw in Nepal's Constitution."
   },
   {
     "scene": "ProofBoundary",

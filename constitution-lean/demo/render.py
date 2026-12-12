@@ -40,9 +40,9 @@ print(f'Rendered {out}: {duration(out):.1f}s')
 
 # A complete short cut for social feeds, using the same chapter audio and frames.
 if not args.preview:
-    short_scenes = {'FlagWitness', 'StructuralRelease'}
+    short_scenes = {'FlagWitness', 'TwoHouses', 'Threshold', 'StructuralRelease'}
     short_files = [f for c, f in zip(chapters, files) if c['scene'] in short_scenes]
-    if len(short_files) != 2:
+    if len(short_files) != len(short_scenes):
         raise ValueError('Missing social-cut chapter')
     short_list = ROOT/'tmp/social-concat.txt'
     short_list.parent.mkdir(exist_ok=True)

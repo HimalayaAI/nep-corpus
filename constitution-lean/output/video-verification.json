@@ -1,8 +1,9 @@
 {
-  "duration_seconds": 257.866667,
+  "duration_seconds": 261.166016,
   "width": 1920,
   "height": 1080,
   "fps": "30/1",
+  "average_fps": 30.000074784806717,
   "video_codec": "h264",
   "audio_codec": "aac",
   "subtitle_streams": 0,
