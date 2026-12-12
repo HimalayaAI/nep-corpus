@@ -1,0 +1,26 @@
+[
+  {
+    "name": "leanvidhan",
+    "url": "https://github.com/Kuberwastaken/leanvidhan.git",
+    "commit": "15a3108464033b0a02fbe6b8c5cfe59e8134e3bd",
+    "license": "Apache-2.0",
+    "checkout": "full shallow clone",
+    "role": "reference only, not imported or built"
+  },
+  {
+    "name": "lean-us-law",
+    "url": "https://github.com/lexifina/lean-us-law.git",
+    "commit": "07d1dc154aefdea4e156a0fdb794ed8ac71d43cc",
+    "license": "CC0-1.0",
+    "checkout": "sparse: UsLaw/Kernel and root files",
+    "role": "reference only, not imported or built"
+  },
+  {
+    "name": "lean-canadian-law",
+    "url": "https://github.com/richardsondx/lean-canadian-law.git",
+    "commit": "1f0f1acf99343862887d62981a449b387f38fa23",
+    "license": "MIT",
+    "checkout": "full shallow clone",
+    "role": "reference only, not imported or built"
+  }
+]

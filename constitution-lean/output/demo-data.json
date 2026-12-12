@@ -1,0 +1,22 @@
+{
+  "article_count": 308,
+  "part_count": 35,
+  "schedule_heading_count": 9,
+  "reference_candidates": 98,
+  "theorem_count": 28,
+  "negative_checks_rejected": 8,
+  "annotation_count": 7,
+  "structural": {
+    "train": 317,
+    "heldout": 83,
+    "train_articles": 246,
+    "heldout_articles": 62,
+    "edition": "nlc-en-second-amendment-2020",
+    "proof_sha256": "66533e48d7713ba42cc7d8a2e8aae1c562ac07fa7dde144ac51c180ae33dd522"
+  },
+  "research_records": 7,
+  "approved_training_records": 0,
+  "scope": "Complete article index; partial semantic pilot; schedule headings only",
+  "legal_review_status": "pending",
+  "source_edition": "English second-amendment snapshot; Nepali source quarantined"
+}

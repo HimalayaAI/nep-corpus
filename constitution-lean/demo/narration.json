@@ -1,0 +1,42 @@
+[
+  {
+    "scene": "ConstitutionMap",
+    "title": "A constitution as a structured object",
+    "text": "What would it mean to formalize Nepal's Constitution? Start with a map: three hundred and eight articles, organized into thirty five parts. Each point here is an article. The connections are explicit reference candidates extracted from the text. Lean can check the structure of this map. Understanding what each provision means is a separate task."
+  },
+  {
+    "scene": "EvidenceToModel",
+    "title": "From source to proposition",
+    "text": "Every claim begins with a source. We preserve government published English and Nepali documents, identify their exact bytes, and keep page references. The Nepali PDF looks correct, but its extracted text contains character errors. That text stays in quarantine. A legal interpretation becomes an explicit model. A proof checks the model; it does not certify the translation or the interpretation."
+  },
+  {
+    "scene": "StructuralFact",
+    "title": "A source fact becomes a theorem",
+    "text": "Here is a neutral structural fact. Article eighty four is titled Composition of the House of Representatives. The official English edition places it in Part Eight, Federal Legislature. The source index records that relationship. In Lean, the proposition says Article eighty four is in Part Eight. The kernel checks the finite record. This confirms the structure we encoded; it does not interpret the article or establish whether the underlying source is legally authoritative."
+  },
+  {
+    "scene": "FlagWitness",
+    "title": "Where do you draw the flag?",
+    "text": "Article 8(2) in the Government English edition says: The method of drawing out the flag and other particulars relating thereto shall be as provided for in Schedule One. Lean checks that reference and rejects Schedule Two. Now follow the opening construction. Begin with a horizontal segment from point A to point B. At A, draw a perpendicular segment to point C. Its length is four thirds of the first segment. Mark D so the segment from A to D equals the first segment, then connect B to D. Lean proves the normalized base, right angle, four-thirds height ratio, and first mark. The official Schedule One image shows the complete flag. The remaining construction steps are not yet formalized."
+  },
+  {
+    "scene": "TwoHouses",
+    "title": "Two houses, two denominators",
+    "text": "Consider the composition of Parliament. The House of Representatives has a constitutional capacity of two hundred and seventy five: one hundred and sixty five constituency seats, plus one hundred and ten proportional seats. The National Assembly has fifty nine: fifty six elected and three nominated. These sums are checked in Lean. Capacity is different from the number of members currently holding office."
+  },
+  {
+    "scene": "FlagRatio",
+    "title": "Why is AC four-thirds of AB?",
+    "text": "For this step of Schedule One, take A B as the unit base. A C is perpendicular to A B and equals A B plus one third of A B. Add the lengths: one plus one third equals four thirds. Lean checks this relation in a normalized coordinate model. It does not yet prove the complete flag construction or the placement of its emblems."
+  },
+  {
+    "scene": "ProofBoundary",
+    "title": "Make the checker earn trust",
+    "text": "A checker is useful when it rejects false statements. We ask Lean to accept an article beyond the three hundred and eight articles, a wrong article count, and an incorrect seat sum. Each claim fails in the kernel. The successful theorems receive an axiom audit. These are structural checks, not legal interpretations. The legal examples still need independent source and domain review."
+  },
+  {
+    "scene": "StructuralRelease",
+    "title": "What can we train on?",
+    "text": "We can now train on three hundred and seventeen English structural facts, with eighty three more reserved for evaluation. Whole source articles stay together. The tasks ask which part contains an article, or which citation belongs in a passage. Every answer comes with source evidence and a Lean proposition. Seven legal annotations still await independent review. The Nepali text and its alignment remain a separate review task."
+  }
+]

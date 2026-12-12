@@ -1,0 +1,57 @@
+{
+  "provider": "Tarka REST API",
+  "model": "himalaya-tts-115m",
+  "voice": "default",
+  "voice_note": "Same model and default voice selection for each chapter; English and Nepali clause are synthesized in one request.",
+  "narration_file": "demo/narration-himalaya.json",
+  "chapters": [
+    {
+      "scene": "ConstitutionMap",
+      "sha256": "055c705e52ad2ccf5e63c136a9f6bd9ac5a0f2f6b359a4bdecc907e947f47734",
+      "bytes": 890924,
+      "narration_sha256": "7913cada894b89597594adcb95fecf734b4c8abb4ac88daa2ad50c3105d328d8"
+    },
+    {
+      "scene": "EvidenceToModel",
+      "sha256": "02993b96deffbd55c795a0f5e6455d4434390c86e053fe30c429b055f89ff130",
+      "bytes": 1006124,
+      "narration_sha256": "1483fef07d14ae817eb451fed5a798141102eb155e97882b3eb0a64844763424"
+    },
+    {
+      "scene": "StructuralFact",
+      "sha256": "d07453e9d004b76dcc96a7073a68255f2785d93b3a20c3e9f31e895be0714485",
+      "bytes": 1209644,
+      "narration_sha256": "e13d8ac9a654ceadc462fb426d910f9af651d2ab9ed091a64b88934e7209d0b3"
+    },
+    {
+      "scene": "FlagWitness",
+      "sha256": "c49b206cad9963665478be893ee22813a401df49505c5548c63aa797de864f7b",
+      "bytes": 2507564,
+      "narration_sha256": "88228dffb6fe32d05685b3f21e724f07e408aead5d2d197a7aadb161dbcf94de"
+    },
+    {
+      "scene": "TwoHouses",
+      "sha256": "b33c87a033b16cd95b4341a4cb915ec60636a250d69f06abec68a9d0f63e5377",
+      "bytes": 1029164,
+      "narration_sha256": "03da8e37aa0e95dd75d54b42bc3de9bbbfd5f8cdb595a04798b73a78fa229e4c"
+    },
+    {
+      "scene": "FlagRatio",
+      "sha256": "156886137f37c98cf74575763ed2679a0b16a1a847192345b011d3a1e3cd2356",
+      "bytes": 940844,
+      "narration_sha256": "adc0055242c7f768f71c118414d7171f98432d93ba4812c4706c984eb84c5152"
+    },
+    {
+      "scene": "ProofBoundary",
+      "sha256": "8629abed3311bc046dcd9e04e753fdfd199295c2e98ed0c0e71dd2ab7a5dca9a",
+      "bytes": 1025324,
+      "narration_sha256": "1f7b072eaba73d3fb080c1bab0cd4e9a707e85357c1b159bfcdb0dcea00ae9bd"
+    },
+    {
+      "scene": "StructuralRelease",
+      "sha256": "241203c33bb5a1af42ad8d5229e7d5e125373a660597b424a190cfb48a1a12fe",
+      "bytes": 1129004,
+      "narration_sha256": "8224c1d0c02b2f898db8405211464619e2dd49ed8df0322756b0b8ff47a2401d"
+    }
+  ]
+}

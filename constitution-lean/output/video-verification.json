@@ -1,0 +1,15 @@
+{
+  "duration_seconds": 195.798698,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "average_fps": 30.00019950336961,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "subtitle_streams": 0,
+  "chapters": 8,
+  "full_decode": "passed",
+  "narration": "Tarka Himalaya TTS, himalaya-tts-115m, default voice",
+  "branding": "HimalayaAI primary lockup; white-to-blue gradient; navy and brand-blue palette",
+  "visual_review_artifact": "demo-contact-sheet.jpg"
+}

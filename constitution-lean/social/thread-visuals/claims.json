@@ -1,0 +1,102 @@
+{
+  "aspect_ratio": "16:9",
+  "dimensions_px": [
+    1200,
+    675
+  ],
+  "legal_snapshot_commit": "d76a7b1592d26957779f29b11501792a826d0e84",
+  "structural_release": {
+    "train": 317,
+    "heldout": 83,
+    "train_articles": 246,
+    "heldout_articles": 62,
+    "edition": "nlc-en-second-amendment-2020",
+    "proof_sha256": "66533e48d7713ba42cc7d8a2e8aae1c562ac07fa7dde144ac51c180ae33dd522"
+  },
+  "guide": "social/THREAD_VISUALS.md",
+  "claims": {
+    "01-context-pilot": {
+      "facts": [
+        "308 English article records",
+        "28 Lean theorems checked",
+        "0 approved legal interpretations"
+      ],
+      "sources": [
+        "README.md",
+        "output/verification.json",
+        "output/demo-data.json",
+        "output/structural-summary.json"
+      ]
+    },
+    "02-structure-and-references": {
+      "facts": [
+        "308 articles",
+        "35 parts",
+        "9 schedule headings",
+        "98 candidates: 70 article and 28 schedule",
+        "all candidate targets exist in snapshot",
+        "exact source phrase and destination clause are not proved"
+      ],
+      "sources": [
+        "output/verification.json",
+        "data/reference-candidates.jsonl",
+        "NepalConstitution/References.lean",
+        "examples/FlagReference.lean"
+      ]
+    },
+    "03-bilingual-source-evidence": {
+      "facts": [
+        "English PDF has 202 pages",
+        "Nepali PDF has 219 pages",
+        "Nepali text-layer extraction errors quarantined",
+        "3 manually transcribed quote pairs, all pending review"
+      ],
+      "sources": [
+        "data/source-manifest.json",
+        "data/source-ne-manifest.json",
+        "data/nepali-pages.quarantine.jsonl",
+        "data/annotations.json"
+      ]
+    },
+    "04-flag-geometry": {
+      "facts": [
+        "Schedule 1 item (2) specifies AC perpendicular to AB",
+        "AC is AB plus one-third AB",
+        "Lean proves the normalized four-thirds ratio and perpendicularity",
+        "official flag image from English Constitution p.185",
+        "later construction steps and emblem placement remain unproved"
+      ],
+      "sources": [
+        "data/schedules.en.jsonl",
+        "demo/assets/nepal-flag-schedule1.png",
+        "NepalConstitution/FlagGeometry.lean",
+        "output/verification.json"
+      ]
+    },
+    "05-review-gate": {
+      "facts": [
+        "7 research examples",
+        "0 approved legal interpretations",
+        "7 annotations pending review"
+      ],
+      "sources": [
+        "output/structural-summary.json",
+        "output/demo-data.json",
+        "data/annotations.json",
+        "output/training.approved.jsonl"
+      ]
+    }
+  },
+  "branding": {
+    "reference": "HimalayaAI Brand Guidelines v1.1, primary lockup and palette sections",
+    "palette": [
+      "#40CFDE",
+      "#106EFD",
+      "#0B1D3A",
+      "#FFFFFF"
+    ],
+    "logo_asset": "social/assets/hal-primary-lockup.png",
+    "logo_note": "Primary lockup cropped from the guideline example; wordmark width matches the mark."
+  },
+  "render_note": "SVG is editable vector source. PNG raster was rendered with local Chromium at native 1200×675. No image-generation model was used; all diagrams are generated from project data."
+}

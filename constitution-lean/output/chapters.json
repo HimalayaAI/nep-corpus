@@ -1,0 +1,50 @@
+[
+  {
+    "scene": "ConstitutionMap",
+    "title": "A constitution as a structured object",
+    "start": 0,
+    "duration": 19.766667
+  },
+  {
+    "scene": "EvidenceToModel",
+    "title": "From source to proposition",
+    "start": 19.767,
+    "duration": 23.6
+  },
+  {
+    "scene": "StructuralFact",
+    "title": "A source fact becomes a theorem",
+    "start": 43.367,
+    "duration": 24.966667
+  },
+  {
+    "scene": "FlagWitness",
+    "title": "Where do you draw the flag?",
+    "start": 68.333,
+    "duration": 38.566016
+  },
+  {
+    "scene": "TwoHouses",
+    "title": "Two houses, two denominators",
+    "start": 106.899,
+    "duration": 22.5
+  },
+  {
+    "scene": "FlagRatio",
+    "title": "Why is AC four-thirds of AB?",
+    "start": 129.399,
+    "duration": 19.999349
+  },
+  {
+    "scene": "ProofBoundary",
+    "title": "Make the checker earn trust",
+    "start": 149.399,
+    "duration": 22.4
+  },
+  {
+    "scene": "StructuralRelease",
+    "title": "What can we train on?",
+    "start": 171.799,
+    "duration": 24.0
+  }
+]

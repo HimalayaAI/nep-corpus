@@ -1,0 +1,43 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://himalaya.ai/ontology/legal#",
+    "id": "@id",
+    "type": "@type",
+    "instrument": {"@type": "@id"},
+    "edition": {"@type": "@id"},
+    "sourceWitness": {"@type": "@id"},
+    "part": {"@type": "@id"},
+    "provision": {"@type": "@id"},
+    "source": {"@type": "@id"},
+    "target": {"@type": "@id"},
+    "annotation": {"@type": "@id"},
+    "witness": {"@type": "@id"},
+    "theorem": {"@type": "@id"},
+    "axiomAudit": {"@type": "@id"},
+    "sourceURL": {"@type": "@id"},
+    "landingURL": {"@type": "@id"},
+    "pageCount": {"@type": "http://www.w3.org/2001/XMLSchema#integer"},
+    "number": {"@type": "http://www.w3.org/2001/XMLSchema#integer"},
+    "clause": {"@type": "http://www.w3.org/2001/XMLSchema#integer"},
+    "sourcePages": {"@container": "@list"},
+    "languages": {"@container": "@set"},
+    "sha256": "https://w3id.org/security#digestValue",
+    "trainingEligible": "https://himalaya.ai/ontology/legal#trainingEligible",
+    "reviewStatus": "https://himalaya.ai/ontology/legal#reviewStatus"
+  },
+  "vocabulary": {
+    "LegalInstrument": "A law, constitution, regulation, bill, judgment, or other legal instrument.",
+    "InstrumentEdition": "A dated or otherwise identified edition, consolidation, translation, or state of an instrument.",
+    "SourceWitness": "A preserved source artifact with provenance and cryptographic digest.",
+    "Provision": "A source-grounded article, section, clause, schedule, or other structural unit.",
+    "StructuralPart": "A named organizational unit within an instrument.",
+    "CandidateReference": "A proposed cross-reference whose parsing or target may still require review.",
+    "NormAnnotation": "A reviewed or pending account of subject, modality, action, condition, exception, and temporal scope.",
+    "EvidenceCitation": "A pinpoint citation connecting a claim or annotation to a source witness.",
+    "FormalClaim": "A machine-checked proposition about an explicitly defined model, linked to source interpretation status.",
+    "AmendmentEvent": "A sourced change event connecting instrument editions without erasing prior states.",
+    "ReviewActivity": "A human review event with reviewer identity, scope, evidence, and decision.",
+    "DatasetRecord": "A normalized corpus record that retains provenance, uncertainty, review, and eligibility state."
+  }
+}
