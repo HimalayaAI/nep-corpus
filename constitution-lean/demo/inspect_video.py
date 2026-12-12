@@ -24,18 +24,19 @@ for i,c in enumerate(chapters):
     frames.append(Image.open(out).convert('RGB'))
 poster=frames[0];poster.save(ROOT/'output/demo-poster.jpg',quality=93)
 w,h=640,360
-sheet=Image.new('RGB',(w*2,(h+40)*4),(11,16,25))
+sheet=Image.new('RGB',(w*2,(h+40)*4),(239,249,253))
 draw=ImageDraw.Draw(sheet)
 font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf',19)
 for i,(im,c) in enumerate(zip(frames,chapters)):
     x=(i%2)*w;y=(i//2)*(h+40)
     sheet.paste(im.resize((w,h)),(x,y))
-    draw.text((x+15,y+h+10),f'{i+1:02d}  {c["title"]}',font=font,fill='#A8B4C5')
+    draw.text((x+15,y+h+10),f'{i+1:02d}  {c["title"]}',font=font,fill='#405873')
 sheet.save(ROOT/'output/demo-contact-sheet.jpg',quality=93)
 report={'duration_seconds':float(meta['format']['duration']),'width':v['width'],'height':v['height'],
         'fps':v['avg_frame_rate'],'video_codec':v['codec_name'],'audio_codec':a['codec_name'],
         'subtitle_streams':0,'chapters':len(chapters),
         'full_decode':'passed','narration':'Gemini 3.8 Flash TTS, Kore voice',
+        'branding':'HimalayaAI primary lockup; white-to-blue gradient; navy and brand-blue palette',
         'visual_review_artifact':'demo-contact-sheet.jpg'}
 (ROOT/'output/video-verification.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

@@ -1,7 +1,8 @@
 # Animated constitutional explainer
 
-An original mathematical explainer made with **Manim Community**, using dark
-surfaces, evolving diagrams, colored quantities and counterexamples. It does not
+An original mathematical explainer made with **Manim Community**, using the
+HimalayaAI brand guide's airy white-to-blue gradient, navy and brand-blue palette,
+primary logo lockup, evolving diagrams, and counterexamples. It does not
 reuse 3Blue1Brown artwork, characters, narration or branding.
 
 The self-contained `output/nepal-constitution-demo.html` embeds the indexed articles, annotations, and reference candidates in one HTML file. It includes an interactive reference map, bilingual source panel, Article 274 simulator, and explicit formalization limits. Generate it with `python3 demo/build_singlefile.py`.
@@ -29,8 +30,8 @@ documentary style. Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) and run
 `python3 demo/synthesize_gemini.py`. The generated chapter WAVs are cached locally
 and ignored by Git. The API script is reproducible, but cached voice assets are not
 committed. You can supply replacement WAVs named for the eight scene classes. Narration is synthetic, not a human recording.
-The fonts used are Arial and Georgia, with Pango fallback for Devanagari. Install
-substitutes and adjust `label()` if reproducing on another OS.
+The render uses Arial for Latin text and Pango fallback for Devanagari. Install
+substitutes and adjust `label()` and `equation()` if reproducing on another OS.
 
 Outputs:
 

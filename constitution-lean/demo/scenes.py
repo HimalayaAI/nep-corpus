@@ -5,25 +5,41 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+LOGO_PATH = ROOT/'social/assets/hal-primary-lockup.png'
 def verified_data():
     return json.loads((ROOT/'output/demo-data.json').read_text())
 TIMING = json.loads((ROOT/'demo/audio/timing.json').read_text())
-BG = '#0B1019'
-INK = '#F0F2F5'
-MUTED = '#A8B4C5'
-BLUE = '#61B9F5'
-TEAL = '#62DCC4'
-GOLD = '#F4CC76'
-CORAL = '#F58B89'
+BG = '#FFFFFF'
+INK = '#0B1D3A'
+MUTED = '#405873'
+BLUE = '#106EFD'
+TEAL = '#106EFD'
+GOLD = '#0B1D3A'
+CORAL = '#106EFD'
 config.background_color = BG
 config.frame_rate = 30
+
+def sky_gradient():
+    """Airy white-to-blue brand field; keep all foreground elements high contrast."""
+    h, w = 810, 1440
+    white = np.array([255, 255, 255], dtype=float)
+    cyan = np.array([227, 248, 252], dtype=float)
+    blue = np.array([207, 227, 255], dtype=float)
+    x = np.linspace(0, 1, w)[None, :, None]
+    y = np.linspace(0, 1, h)[:, None, None]
+    t = (x + y) / 2
+    a = np.minimum(t * 2, 1)
+    b = np.maximum((t - .5) * 2, 0)
+    pixels = white[None, None, :] * (1-a) + cyan[None, None, :] * a
+    pixels = pixels * (1-b) + blue[None, None, :] * b
+    return pixels.astype(np.uint8)
 
 
 def label(s, size=28, color=INK, font='Arial'):
     return Text(s, font=font, font_size=size, color=color)
 
 def equation(s, size=48, color=INK):
-    return label(s,size,color,'Georgia')
+    return label(s,size,color,'Arial')
 
 def grid(n, cols, spacing=.2, color=BLUE, radius=.055):
     return VGroup(*[Dot(radius=radius,color=color).move_to(np.array([(i%cols)*spacing,-(i//cols)*spacing,0])) for i in range(n)]).move_to(ORIGIN)
@@ -33,12 +49,13 @@ class Chapter(Scene):
     def begin(self,title,sub):
         self.start=self.time
         self.add_sound(str(ROOT/f'demo/audio/{self.__class__.__name__}.wav'))
-        top=label('HIMALAYA AI   /   CONSTITUTION IN LEAN',16,MUTED).to_corner(UL,buff=.42)
-        number=label(f'{self.chapter:02d} / 08',16,MUTED).to_corner(UR,buff=.42)
-        line=Line(LEFT*6.65+UP*3.32,RIGHT*6.65+UP*3.32,stroke_color='#283345',stroke_width=1)
+        sky=ImageMobject(sky_gradient()).stretch_to_fit_width(config.frame_width).stretch_to_fit_height(config.frame_height).set_z_index(-100)
+        self.add(sky)
+        logo=ImageMobject(str(LOGO_PATH)).set_width(1.0).to_corner(UL,buff=.34)
+        number=label(f'{self.chapter:02d} / 08',16,BLUE).to_corner(UR,buff=.42)
         titleobj=label(title,38).move_to(UP*2.62)
         subobj=label(sub,20,MUTED).move_to(UP*1.98)
-        self.chrome=VGroup(top,number,line,titleobj,subobj)
+        self.chrome=Group(logo,number,titleobj,subobj)
         self.play(FadeIn(self.chrome),run_time=.7)
     def note(self,text,color=MUTED):
         self.footer=label(text,20,color).move_to(DOWN*3.24)
