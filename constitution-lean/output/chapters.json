@@ -18,33 +18,33 @@
     "duration": 38.366667
   },
   {
-    "scene": "TwoHouses",
-    "title": "Two houses, two denominators",
+    "scene": "FlagWitness",
+    "title": "Where do you draw the flag?",
     "start": 98.367,
-    "duration": 30.366667
+    "duration": 33.366667
   },
   {
     "scene": "Threshold",
     "title": "Where does the last vote land?",
-    "start": 128.733,
+    "start": 131.733,
     "duration": 30.166667
   },
   {
     "scene": "PoolingTrap",
     "title": "A tempting shortcut fails",
-    "start": 158.9,
+    "start": 161.9,
     "duration": 30.333333
   },
   {
     "scene": "ProofBoundary",
     "title": "Make the checker earn trust",
-    "start": 189.233,
+    "start": 192.233,
     "duration": 33.2
   },
   {
-    "scene": "CorpusGate",
-    "title": "From proof to a trustworthy corpus",
-    "start": 222.433,
-    "duration": 34.0
+    "scene": "StructuralRelease",
+    "title": "What can we train on?",
+    "start": 225.433,
+    "duration": 32.433333
   }
 ]

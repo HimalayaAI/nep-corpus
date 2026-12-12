@@ -136,24 +136,15 @@ class BilingualEvidence(Chapter):
         self.note('A paired record is evidence for review, not a certified translation.',GOLD)
         self.finish()
 
-class TwoHouses(Chapter):
+class FlagWitness(Chapter):
     chapter=4
     def construct(self):
-        self.begin('Two Houses. Two denominators.','Constitutional capacity is not necessarily current membership')
-        left=grid(275,25,.19,radius=.048).move_to([-3.2,.15,0])
-        for i,d in enumerate(left): d.set_color(BLUE if i<165 else GOLD)
-        right=grid(59,10,.29,radius=.065).move_to([3.8,.15,0])
-        for i,d in enumerate(right): d.set_color(TEAL if i<56 else CORAL)
-        lt=label('House of Representatives',25).move_to([-3.2,1.48,0])
-        rt=label('National Assembly',25).move_to([3.8,1.48,0])
-        self.play(FadeIn(lt),FadeIn(rt))
-        self.play(LaggedStart(*[FadeIn(d,scale=.3) for d in left],lag_ratio=.002),run_time=2)
-        self.play(LaggedStart(*[FadeIn(d,scale=.3) for d in right],lag_ratio=.01),run_time=1.5)
-        le=equation('165 + 110 = 275',38).move_to([-3.2,-1.65,0])
-        re=equation('56 + 3 = 59',38).move_to([3.8,-1.65,0])
-        self.play(Write(le),Write(re),run_time=2)
-        self.play(FadeIn(label('Article 84(1)',19,MUTED).next_to(le,DOWN)),FadeIn(label('Article 86(2)',19,MUTED).next_to(re,DOWN)))
-        self.note('Seat totals are checked; representation rules are outside this pilot.')
+        self.begin('Where do you draw the flag?', 'Article 8(2) · government English edition · PDF page 4')
+        source=label('“as provided for in Schedule-1”',38,INK).move_to(UP*.9)
+        self.play(Write(source))
+        self.play(FadeIn(label('Article 8   →   Schedule 1     Recorded citation',29,BLUE)))
+        self.play(FadeIn(label('Article 8   →   Schedule 2     Absent from the extracted list',26,MUTED).move_to(DOWN*.9)))
+        self.note('Both schedules exist. Checking the recorded edge distinguishes them.')
         self.finish()
 
 class Threshold(Chapter):
@@ -215,26 +206,14 @@ class ProofBoundary(Chapter):
         self.note('Voting is one condition. Provincial consent, timing and authentication remain separate.',GOLD)
         self.finish()
 
-class CorpusGate(Chapter):
+class StructuralRelease(Chapter):
     chapter=8
     def construct(self):
-        self.begin('A proof becomes a traceable example','Source → interpretation → theorem → review → training')
-        names=['Quotation','Model','Proof','Review','Training']
-        colors=[BLUE,GOLD,TEAL,GOLD,MUTED]
-        nodes=VGroup()
-        for i,(name,col) in enumerate(zip(names,colors)):
-            c=Circle(radius=.62,color=col,stroke_width=2).move_to([(i-2)*2.55,.65,0])
-            t=label(name,22,col).next_to(c,DOWN,buff=.24)
-            num=label(str(i+1),32,col).move_to(c)
-            nodes.add(VGroup(c,t,num))
-        self.play(LaggedStart(*[FadeIn(n,scale=.85) for n in nodes],lag_ratio=.2),run_time=2)
-        arrows=VGroup(*[Arrow(nodes[i][0].get_right(),nodes[i+1][0].get_left(),buff=.15,color=MUTED) for i in range(4)])
-        self.play(LaggedStart(*[GrowArrow(a) for a in arrows],lag_ratio=.3),run_time=1.8)
-        gate=Line([4,-.2,0],[4,1.5,0],color=GOLD,stroke_width=5)
-        self.play(Create(gate))
-        stats=label(f"{verified_data()['research_records']} research examples     ·     {verified_data()['approved_training_records']} approved for training",32,INK).move_to(DOWN*1.5)
-        self.play(FadeIn(stats))
-        sub=label('Bilingual alignment + legal review + recorded evidence',23,GOLD).move_to(DOWN*2.15)
-        self.play(FadeIn(sub))
-        self.note('Complete structural index. Partial semantic pilot. A reproducible foundation.',TEAL)
+        counts=json.loads((ROOT/'output/structural-summary.json').read_text())
+        self.begin('What can we train on?', 'English edition · article membership and citation completion')
+        train=label(f"{counts['train']} training facts",45,BLUE).move_to(UP*.85)
+        evaluation=label(f"{counts['heldout']} held-out facts",40,INK)
+        self.play(Write(train),FadeIn(evaluation))
+        self.play(FadeIn(label('Whole articles stay in one split',24,MUTED).move_to(DOWN*.9)))
+        self.note('7 legal annotations pending independent review · 0 approved legal interpretations')
         self.finish()

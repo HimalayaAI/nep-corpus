@@ -37,3 +37,16 @@ for c,f in zip(chapters,files):
 out=ROOT/'output'/('constitution-demo-preview.mp4' if args.preview else 'constitution-demo.mp4')
 run('ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(concat),'-map','0:v:0','-map','0:a:0','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',str(out))
 print(f'Rendered {out}: {duration(out):.1f}s')
+
+# A complete short cut for social feeds, using the same chapter audio and frames.
+if not args.preview:
+    short_scenes = {'FlagWitness', 'StructuralRelease'}
+    short_files = [f for c, f in zip(chapters, files) if c['scene'] in short_scenes]
+    if len(short_files) != 2:
+        raise ValueError('Missing social-cut chapter')
+    short_list = ROOT/'tmp/social-concat.txt'
+    short_list.parent.mkdir(exist_ok=True)
+    short_list.write_text(''.join(f"file '{f}'\n" for f in short_files))
+    run('ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0',
+        '-i',str(short_list),'-map','0:v:0','-map','0:a:0','-c:v','copy','-c:a','aac',
+        '-b:a','160k','-movflags','+faststart',str(ROOT/'output/constitution-demo-short.mp4'))

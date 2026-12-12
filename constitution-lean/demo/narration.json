@@ -15,9 +15,9 @@
     "text": "To make the training context comprehensive, Nepali and English need to travel together, each tied to its own source edition and page. Here Article 1 appears in an English government consolidation and a Nepali quotation transcribed from the official page image. The Nepali PDF renders correctly, but its text extraction is unreliable. There are only three hand-transcribed quote pairs in this pilot, and they still need independent bilingual and legal review. We do not treat the two strings as a verified equivalent translation yet."
   },
   {
-    "scene": "TwoHouses",
-    "title": "Two houses, two denominators",
-    "text": "Consider the composition of Parliament. The House of Representatives has a constitutional capacity of two hundred and seventy five: one hundred and sixty five constituency seats, plus one hundred and ten proportional seats. The National Assembly has fifty nine: fifty six elected and three nominated. These sums are checked in Lean. Capacity is different from the number of members currently holding office."
+    "scene": "FlagWitness",
+    "title": "Where do you draw the flag?",
+    "text": "Where does Nepal's Constitution tell you how to draw the national flag? Article eight, clause two, points to Schedule One. Try changing the answer to Schedule Two. Both schedules exist, so checking the destination alone misses the mistake. Lean checks the recorded link from Article Eight. It finds Schedule One, and rejects the altered link to Schedule Two. The citation in the government English edition lets you check the answer yourself."
   },
   {
     "scene": "Threshold",
@@ -35,8 +35,8 @@
     "text": "A useful checker must reject wrong answers. We deliberately ask it to accept a missing article, an impossible vote count, and a wrong seat total. Those claims fail to compile. The successful theorems also receive an axiom audit. Yet the voting condition is only one part of amendment procedure. Provincial consent, constitutional limits, deadlines, and authentication still need separate treatment."
   },
   {
-    "scene": "CorpusGate",
-    "title": "From proof to a trustworthy corpus",
-    "text": "Finally, connect the proof back to a training example. Keep the quotation, source page, interpretation, theorem, and review status together. Research examples can be inspected now. Approved training examples remain behind bilingual and legal review. This is an end to end foundation: a complete article index, a small checked semantic pilot, and a visible path toward a richer Nepali constitutional corpus."
+    "scene": "StructuralRelease",
+    "title": "What can we train on?",
+    "text": "We can now train on three hundred and seventeen English structural facts, with eighty three more reserved for evaluation. Whole source articles stay together. The tasks ask which part contains an article, or which citation belongs in a passage. Every answer comes with source evidence and a Lean proposition. Seven legal annotations still await independent review. The Nepali text and its alignment remain a separate review task."
   }
 ]

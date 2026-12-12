@@ -13,5 +13,7 @@ data={
 }
 packed=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 html=(ROOT/'demo/singlefile.template.html').read_text().replace('__DATA__',packed)
+counts=json.loads((ROOT/'output/structural-summary.json').read_text())
+html=html.replace('__TRAIN__',str(counts['train'])).replace('__HELD__',str(counts['heldout']))
 out=ROOT/'output/nepal-constitution-demo.html';out.write_text(html)
 print(f'Built single-file demo {out} ({out.stat().st_size:,} bytes; {len(data["articles"])} embedded article records)')

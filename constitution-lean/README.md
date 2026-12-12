@@ -93,3 +93,16 @@ separate Gazette witnesses, not reconstruction from the current text alone.
 Original project code follows the parent repository's stated MIT license. Reference
 repositories retain their own licenses. No separate license is asserted for the
 Nepali source documents; provenance is recorded separately from code licensing.
+
+## English structural training release
+
+Run `make export` after bootstrapping the pinned PDFs and Lean toolchain. The exporter re-extracts the hashed English PDF, compares its article records to the stored snapshot, and checks one generated Lean theorem per distinct answer before writing the splits.
+
+| Task | Train | Held out |
+|---|---:|---:|
+| Article to part | 246 | 62 |
+| Complete a citation in context | 71 | 21 |
+
+Use [training rows](output/structural.train.jsonl) and [evaluation rows](output/structural.heldout.jsonl) with [Lean proofs](output/StructuralFacts.lean). Each row has a prompt, answer, edition, article pages, part-heading page, source hash and half-open Unicode character offsets into the whitespace-normalized English article. For part membership the span identifies the article heading. For citation completion it covers the missing citation. The kernel checks the answer against the parsed index or reference list. PDF extraction and span anchoring run outside Lean. The holdout measures generalization to different source articles in the same public edition. Model training and accuracy have yet to be evaluated.
+
+All 308 numbered articles are indexed. Legal interpretations and Nepali translations require independent review. The separate legal approval split remains empty.

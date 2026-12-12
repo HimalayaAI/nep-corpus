@@ -27,6 +27,7 @@ assert len(anns)==summary['research_records']==7
 assert sum(bool(a['quote_ne']) for a in anns)==3
 assert all(a['legal_review_status']=='pending' and not a['training_eligible'] for a in anns)
 assert summary['approved_training_records']==0
+counts=read(ROOT/'output/structural-summary.json')
 assert report['theorem_count']==23 and report['negative_checks_rejected']==8
 assert en['pdf_pages']==202 and ne['pdf_pages']==219
 
@@ -83,7 +84,7 @@ for i,(head,sub,col) in enumerate(stages):
  c+=text(x,378,sub,12,MUTED,450,anchor='middle')
  if i<len(stages)-1:c+=line(x+31,304,xs[i+1]-31,304,DIM,1.5,.8)
 c+=text(882,433,'23 Lean theorems checked',16,INK,600,anchor='middle')
-c+=text(882,456,'0 records approved for training',15,RED,600,anchor='middle')
+c+=text(882,456,f"{counts['train']} structural training facts · {counts['heldout']} held out",15,RED,600,anchor='middle')
 c+=text(882,493,'Proofs concern declared models;',13,MUTED,450,anchor='middle')
 c+=text(882,513,'legal meaning still needs review.',13,MUTED,450,anchor='middle')
 save('01-context-pilot',c)
@@ -117,7 +118,7 @@ c+=text(806,399,'98 / 98',20,TEAL,700)+text(895,399,'targets exist in this snaps
 c+=multiline(806,439,['Lean checks target existence. It does not yet','prove each source phrase span or destination clause.'],14,MUTED,430,22)
 c+=text(82,528,'PARTITIONS',12,DIM,700,letter=1.1)
 c+=text(190,528,'35 parts',16,INK,550)+text(310,528,'9 schedule headings',16,INK,550)
-c+=text(770,544,'Explicit candidates ≠ fully checked citations',14,GOLD,600)
+c+=text(770,544,'Article 8(2) cites Schedule 1. Schedule 2 also exists.',14,GOLD,600)
 save('02-structure-and-references',c)
 
 # 3 — separate source witnesses, no unreviewed quotation content printed.
@@ -194,24 +195,24 @@ c+=line(start+3*gap+150,208,start+3*gap+150,370,GOLD,3)
 c+=text(start+3*gap+150,397,'GATE',12,GOLD,700,anchor='middle',letter=.8)
 # current snapshot metrics
 c+=rect(62,429,1076,99,PANEL,15)
-c+=text(92,470,'7',35,BLUE,700,'Poppins, Arial, sans-serif')+text(127,468,'research examples',16,INK,500)
-c+=text(391,470,'0',35,RED,700,'Poppins, Arial, sans-serif')+text(426,468,'approved for training',16,INK,500)
+c+=text(92,470,str(counts['train']),35,BLUE,700,'Poppins, Arial, sans-serif')+text(166,468,'structural training facts',16,INK,500)
+c+=text(391,470,str(counts['heldout']),35,RED,700,'Poppins, Arial, sans-serif')+text(454,468,'held-out facts',16,INK,500)
 c+=text(790,465,'All 7 annotations pending review',16,GOLD,600)
-c+=text(790,492,'The approved split is empty by design.',14,MUTED,450)
+c+=text(790,492,'0 approved legal interpretations.',14,MUTED,450)
 c+=text(62,562,'Next: align Nepali provisions to page images, then record independent legal and bilingual review.',15,MUTED,500)
 save('05-review-gate',c)
 
 # machine-readable claim ledger next to artifacts
 ledger={
  'aspect_ratio':'16:9','dimensions_px':[1200,675],
- 'source_commit':'d76a7b1592d26957779f29b11501792a826d0e84',
+ 'legal_snapshot_commit':'d76a7b1592d26957779f29b11501792a826d0e84', 'structural_release':counts,
  'guide':'social/THREAD_VISUALS.md',
  'claims':{
-  '01-context-pilot':{'facts':['308 English article records','23 Lean theorems checked','0 approved training records'],'sources':['README.md','output/verification.json','output/demo-data.json']},
-  '02-structure-and-references':{'facts':['308 articles','35 parts','9 schedule headings','98 candidates: 70 article and 28 schedule','all candidate targets exist in snapshot','exact source phrase and destination clause are not proved'],'sources':['output/verification.json','data/reference-candidates.jsonl','NepalConstitution/References.lean']},
+  '01-context-pilot':{'facts':['308 English article records','23 Lean theorems checked','0 approved legal interpretations'],'sources':['README.md','output/verification.json','output/demo-data.json','output/structural-summary.json']},
+  '02-structure-and-references':{'facts':['308 articles','35 parts','9 schedule headings','98 candidates: 70 article and 28 schedule','all candidate targets exist in snapshot','exact source phrase and destination clause are not proved'],'sources':['output/verification.json','data/reference-candidates.jsonl','NepalConstitution/References.lean','examples/FlagReference.lean']},
   '03-bilingual-source-evidence':{'facts':['English PDF has 202 pages','Nepali PDF has 219 pages','Nepali text-layer extraction errors quarantined','3 manually transcribed quote pairs, all pending review'],'sources':['data/source-manifest.json','data/source-ne-manifest.json','data/nepali-pages.quarantine.jsonl','data/annotations.json']},
   '04-two-houses-threshold':{'facts':['184/275 and 40/59 are minimum passing counts at full capacity under pilot model','200/275 + 23/59 pooled sum passes but second house fails','other amendment steps out of scope'],'sources':['NepalConstitution/Pilot.lean','data/annotations.json','output/verification.json']},
-  '05-review-gate':{'facts':['7 research examples','0 approved training records','7 annotations pending review'],'sources':['output/demo-data.json','data/annotations.json','output/training.approved.jsonl']}
+  '05-review-gate':{'facts':['7 research examples','0 approved legal interpretations','7 annotations pending review'],'sources':['output/structural-summary.json','output/demo-data.json','data/annotations.json','output/training.approved.jsonl']}
  },
  'branding':{'reference':'HimalayaAI Brand Guidelines v1.1, primary lockup and palette sections','palette':['#40CFDE','#106EFD','#0B1D3A','#FFFFFF'],'logo_asset':'social/assets/hal-primary-lockup.png','logo_note':'Primary lockup cropped from the guideline example; wordmark width matches the mark.'},
  'render_note':'SVG is editable vector source. PNG raster was rendered with local Chromium at native 1200×675. No image-generation model was used; all diagrams are generated from project data.'

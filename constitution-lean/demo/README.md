@@ -11,7 +11,7 @@ The self-contained `output/nepal-constitution-demo.html` embeds the indexed arti
 
 The movie uses the project's real `output/demo-data.json`, produced only after
 verification. Source code and narration are included. On-screen mathematical labels are
-part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Eight chapters explain the structure, source/model distinction, a pending English/Nepali quotation pair, parliamentary composition, thresholds, a pooling counterexample, negative tests, and corpus review gates.
+part of the animation; the final movie has no caption overlays, sidecars, or subtitle stream. Eight chapters explain the structure, source/model distinction, a pending English/Nepali quotation pair, the Article 8 flag citation and its Schedule 2 counterexample, thresholds, a pooling counterexample, negative tests, and the structural training and held-out splits.
 
 ## Reproduce
 
@@ -43,3 +43,5 @@ The proof count and example counts come from the current verified build. Any
 substantive changes to the model require rerunning verification and export before
 rendering. Thresholds and source/model caveats in the scenes are hand-authored
 explanations and should be updated if the interpretation changes.
+
+The release includes a short social cut at `output/constitution-demo-short.mp4` combining the flag citation challenge and the structural training results. Both release MP4s are tracked so they can be downloaded without local speech credentials.
