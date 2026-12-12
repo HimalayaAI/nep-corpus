@@ -73,5 +73,16 @@
       ]
     }
   },
+  "branding": {
+    "reference": "HimalayaAI Brand Guidelines v1.1, primary lockup and palette sections",
+    "palette": [
+      "#40CFDE",
+      "#106EFD",
+      "#0B1D3A",
+      "#FFFFFF"
+    ],
+    "logo_asset": "social/assets/hal-primary-lockup.png",
+    "logo_note": "Primary lockup cropped from the guideline example; wordmark width matches the mark."
+  },
   "render_note": "SVG is editable vector source. PNG raster was rendered with local Chromium at native 1200×675. No image-generation model was used; all diagrams are generated from project data."
 }

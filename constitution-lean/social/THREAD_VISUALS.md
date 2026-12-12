@@ -1,6 +1,6 @@
 # Constitution in Lean thread visuals
 
-Five 1200 × 675 share graphics, in thread order. PNGs are ready to attach; matching SVG files are editable sources. The claim ledger in `thread-visuals/claims.json` maps every graphic’s factual claims to the underlying project records. `build_thread_assets.py` checks counts and review states before generating the SVGs.
+Five 1200 × 675 share graphics, in thread order. PNGs are ready to attach; matching SVG files are editable sources. The visual system follows HimalayaAI Brand Guidelines v1.1: airy sky-blue gradient, navy and brand-blue typography, subtle terrain and diamond motifs, and the official primary lockup. The lockup wordmark matches the mark width and sits on a clear white safe area. The approved lockup is in `assets/hal-primary-lockup.png`. The claim ledger in `thread-visuals/claims.json` maps every graphic’s factual claims to the underlying project records. `build_thread_assets.py` checks counts and review states before generating the SVGs.
 
 ## Attachment order and alt text
 

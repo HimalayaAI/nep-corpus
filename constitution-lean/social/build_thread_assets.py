@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Build five evidence-bounded SVG illustrations for the Constitution thread."""
-import json, math
+import base64, json, math
 from pathlib import Path
 from xml.sax.saxutils import escape
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'social/thread-visuals'; OUT.mkdir(parents=True,exist_ok=True)
+LOGO=ROOT/'social/assets/hal-primary-lockup.png'
+assert LOGO.exists(), f'Missing official primary lockup: {LOGO}'
+LOGO_DATA='data:image/png;base64,'+base64.b64encode(LOGO.read_bytes()).decode('ascii')
 
 def read(path): return json.loads(path.read_text())
 def rows(path): return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
@@ -27,31 +30,37 @@ assert summary['approved_training_records']==0
 assert report['theorem_count']==23 and report['negative_checks_rejected']==8
 assert en['pdf_pages']==202 and ne['pdf_pages']==219
 
-BG='#0B1118'; PANEL='#121E28'; INK='#F2F3EF'; MUTED='#B9C4C7'; DIM='#73848D'; TEAL='#78D7C5'; BLUE='#81C7EC'; GOLD='#F3CB7D'; RED='#F09A94'; LINE='#31414B'
+BG='#EFF9FD'; PANEL='#FFFFFF'; INK='#0B1D3A'; MUTED='#405873'; DIM='#607A93'; TEAL='#106EFD'; BLUE='#106EFD'; GOLD='#0B1D3A'; RED='#106EFD'; LINE='#BFD5E5'
 def esc(s): return escape(str(s))
 def rect(x,y,w,h,fill=PANEL,rx=14,stroke='none',sw=1):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
 def line(x1,y1,x2,y2,color=LINE,sw=1,opacity=1,dash=None):
  d=f' stroke-dasharray="{dash}"' if dash else ''
  return f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" fill="none" stroke="{color}" stroke-width="{sw}" opacity="{opacity}"{d}/>'
 def circle(x,y,r,fill,stroke='none',sw=1,opacity=1):return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" opacity="{opacity}"/>'
-def text(x,y,s,size=20,color=INK,weight=400,family='Inter, Arial, sans-serif',anchor='start',letter=0):
+def text(x,y,s,size=20,color=INK,weight=400,family='Montserrat, Arial, sans-serif',anchor='start',letter=0):
  return f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" letter-spacing="{letter}">{esc(s)}</text>'
-def multiline(x,y,lines,size=20,color=INK,weight=400,leading=None,family='Inter, Arial, sans-serif'):
+def multiline(x,y,lines,size=20,color=INK,weight=400,leading=None,family='Montserrat, Arial, sans-serif'):
  leading=leading or size*1.25
  out=[f'<text x="{x}" y="{y}" fill="{color}" font-family="{family}" font-size="{size}" font-weight="{weight}">']
  for i,s in enumerate(lines):out.append(f'<tspan x="{x}" dy="{0 if i==0 else leading}">{esc(s)}</tspan>')
  out.append('</text>');return ''.join(out)
 def chip(x,y,label,color=TEAL,w=None):
  w=w or max(104, len(label)*8.4+28)
- return rect(x,y,w,31,'#1A2B31',15,color,1)+text(x+w/2,y+21,label,13,color,650,anchor='middle',letter=.7)
+ return rect(x,y,w,31,'#E6F4FA',15,color,1)+text(x+w/2,y+21,label,13,color,650,anchor='middle',letter=.7)
 def frame(num,title,sub):
  return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">'
  '<title id="title">'+esc(title)+'</title><desc id="desc">'+esc(sub)+'</desc>'
- '<rect width="1200" height="675" fill="'+BG+'"/>'
- '<path d="M0 553H1200" stroke="'+LINE+'" stroke-width="1" opacity=".55"/>'
- +text(62,48,'HIMALAYA AI',14,TEAL,700,letter=1.8)
- +text(1138,48,'NEPALI CORPUS  /  CONSTITUTION IN LEAN',13,MUTED,550,anchor='end',letter=.7)
- +text(62,635,'SOURCE-BOUNDED PILOT  ·  SEMANTIC COVERAGE IS PARTIAL',13,DIM,550,letter=.65)
+ '<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#E3F8FC"/><stop offset="1" stop-color="#CFE3FF"/></linearGradient>'
+ '<linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#40CFDE"/><stop offset="1" stop-color="#106EFD"/></linearGradient></defs>'
+ '<rect width="1200" height="675" fill="url(#sky)"/>'
+ '<path d="M0 551H1200" stroke="'+LINE+'" stroke-width="1" opacity=".7"/>'
+ '<path d="M0 0H1200V5H0Z" fill="url(#brand)"/>'
+ # Quiet terrain lines and the recursive diamond mark echo the approved motif without recoloring the logo.
+ '<g fill="none" stroke="#106EFD" stroke-width="1.2" opacity=".075"><path d="M715 545l145-120 95 74 95-106 150 152M755 545l105-87 95 74 95-106 110 119M800 545l60-50 95 74 95-106 65 70"/><path d="M1050 135l42 42-42 42-42-42zM1050 149l28 28-28 28-28-28zM1050 161l16 16-16 16-16-16z"/></g>'
+ '<rect x="1004" y="8" width="172" height="124" rx="8" fill="#FFFFFF"/>'
+ '<image href="'+LOGO_DATA+'" x="1038" y="28" width="104" height="84" preserveAspectRatio="xMidYMid meet"/>'
+ +text(62,635,'SOURCE-BOUNDED PILOT  ·  SEMANTIC COVERAGE IS PARTIAL',13,DIM,600,letter=.65)
+ +text(730,635,'NEPAL CONSTITUTION IN LEAN',13,DIM,600,anchor='middle',letter=.65)
  +text(1138,635,'THREAD VISUAL  '+str(num).zfill(2)+'/05',13,DIM,550,anchor='end',letter=.65))
 def save(name,content):
  (OUT/(name+'.svg')).write_text(content+'</svg>\n')
@@ -59,9 +68,9 @@ def save(name,content):
 # 1 — framing and data lineage, explicitly marked as a pilot.
 c=frame(1,'A first Lean pilot for Nepal’s Constitution','A source-grounded legal context pilot for Nepali AI data, not a complete formalization.')
 c+=chip(62,82,'FORMAL CONTEXT PILOT',GOLD,202)
-c+=multiline(62,164,['A source-grounded','legal context for','Nepali AI.'],53,INK,650,59,'Georgia, serif')
+c+=multiline(62,164,['A source-grounded','legal context for','Nepali AI.'],53,INK,650,59,'Poppins, Arial, sans-serif')
 c+=multiline(62,366,['Start with a verified text.','Connect provisions to evidence.','Keep interpretations reviewable.'],20,MUTED,430,31)
-c+=rect(62,472,474,59,'#1A252C',11,GOLD,1)
+c+=rect(62,472,474,59,'#FFFFFF',11,GOLD,1)
 c+=text(84,498,'308 English article records indexed',18,INK,600)
 c+=text(84,520,'Selected Lean models · partial semantics',15,GOLD,500)
 # Five-stage evidence-to-context ribbon.
@@ -69,7 +78,7 @@ stages=[('SOURCE','edition + hash',BLUE),('PROVISION','article + page',TEAL),('E
 xs=[658,770,882,994,1106]
 for i,(head,sub,col) in enumerate(stages):
  x=xs[i]
- c+=circle(x,304,28,'#15242B',col,2)+text(x,310,str(i+1),16,col,700,anchor='middle')
+ c+=circle(x,304,28,'#FFFFFF',col,2)+text(x,310,str(i+1),16,col,700,anchor='middle')
  c+=text(x,354,head,12,col,700,anchor='middle',letter=.55)
  c+=text(x,378,sub,12,MUTED,450,anchor='middle')
  if i<len(stages)-1:c+=line(x+31,304,xs[i+1]-31,304,DIM,1.5,.8)
@@ -81,7 +90,7 @@ save('01-context-pilot',c)
 
 # 2 — actual 308 article node grid and the 70 article→article candidates; 28 schedule edges are counted separately.
 c=frame(2,'308 articles. 98 candidate references.','A faithful structural snapshot: 70 article targets and 28 schedule targets exist in this edition.')
-c+=text(62,112,'The English snapshot’s reference map',36,INK,650,'Georgia, serif')
+c+=text(62,112,'The English snapshot’s reference map',36,INK,650,'Poppins, Arial, sans-serif')
 c+=text(62,145,'Every dot is an indexed article · connecting lines are parsed candidate links',17,MUTED)
 cols=22; rows_count=math.ceil(308/cols); x0=82;y0=213;dx=29.1;dy=21.2
 pos={i+1:(x0+(i%cols)*dx,y0+(i//cols)*dy) for i in range(308)}
@@ -99,11 +108,11 @@ for i in range(1,309):
 for i,col in [(1,GOLD),(16,GOLD),(84,BLUE),(86,BLUE),(274,GOLD)]:
  x,y=pos[i];c+=circle(x,y,5,'none',col,1.5)
 c+=rect(770,185,368,332,PANEL,16)
-c+=text(806,240,'98',64,TEAL,700,'Georgia, serif')
+c+=text(806,240,'98',64,TEAL,700,'Poppins, Arial, sans-serif')
 c+=text(806,267,'REFERENCE CANDIDATES',14,MUTED,650,letter=.8)
 c+=line(806,289,1096,289,LINE,1)
-c+=text(806,324,'70',28,BLUE,700,'Georgia, serif')+text(852,323,'article → article',17,INK,500)
-c+=text(806,361,'28',28,GOLD,700,'Georgia, serif')+text(852,360,'article → schedule',17,INK,500)
+c+=text(806,324,'70',28,BLUE,700,'Poppins, Arial, sans-serif')+text(852,323,'article → article',17,INK,500)
+c+=text(806,361,'28',28,GOLD,700,'Poppins, Arial, sans-serif')+text(852,360,'article → schedule',17,INK,500)
 c+=text(806,399,'98 / 98',20,TEAL,700)+text(895,399,'targets exist in this snapshot',14,MUTED,450)
 c+=multiline(806,439,['Lean checks target existence. It does not yet','prove each source phrase span or destination clause.'],14,MUTED,430,22)
 c+=text(82,528,'PARTITIONS',12,DIM,700,letter=1.1)
@@ -113,26 +122,26 @@ save('02-structure-and-references',c)
 
 # 3 — separate source witnesses, no unreviewed quotation content printed.
 c=frame(3,'Two languages. Separate source witnesses.','The official Nepali PDF and English consolidation have distinct hashes, page counts, and alignment states.')
-c+=text(62,112,'Bilingual coverage starts with provenance',36,INK,650,'Georgia, serif')
+c+=text(62,112,'Bilingual coverage starts with provenance',36,INK,650,'Poppins, Arial, sans-serif')
 c+=text(62,145,'Keep each language tied to its own edition and page image.',17,MUTED)
 # source artifact cards
 c+=rect(62,186,502,292,PANEL,18,BLUE,1.3)
 c+=chip(88,210,'ENGLISH CONSOLIDATION',BLUE,223)
-c+=text(88,292,'202',60,BLUE,700,'Georgia, serif')+text(202,289,'PDF pages',17,MUTED,500)
+c+=text(88,292,'202',60,BLUE,700,'Poppins, Arial, sans-serif')+text(202,289,'PDF pages',17,MUTED,500)
 c+=text(88,332,'Nepal Law Commission',19,INK,600)
 c+=text(88,365,'Edition listed through second amendment (2020)',15,MUTED,450)
 c+=text(88,409,'SHA-256 pinned',14,TEAL,600)
 c+=text(88,438,'Exact hash recorded in source manifest',14,MUTED,450)
 c+=rect(636,186,502,292,PANEL,18,GOLD,1.3)
 c+=chip(662,210,'NEPALI ORIGINAL',GOLD,177)
-c+=text(662,292,'219',60,GOLD,700,'Georgia, serif')+text(777,289,'PDF pages',17,MUTED,500)
+c+=text(662,292,'219',60,GOLD,700,'Poppins, Arial, sans-serif')+text(777,289,'PDF pages',17,MUTED,500)
 c+=text(662,332,'नेपाल · Nepali source',20,INK,600,family="'Devanagari Sangam MN', Inter, sans-serif")
 c+=text(662,365,'Page images render; embedded text extraction is unreliable.',15,MUTED,450)
 c+=text(662,409,'Corrupted extraction quarantined',14,RED,600)
 c+=text(662,438,'Use page images for reviewed transcription.',14,MUTED,450)
 # bilingual review bar
-c+=rect(62,496,1076,44,'#1C272A',10,'none')
-c+=text(84,524,'3',23,GOLD,700,'Georgia, serif')+text(111,523,'Nepali quote pairs transcribed',15,INK,550)
+c+=rect(62,496,1076,44,'#E8F5FB',10,'none')
+c+=text(84,524,'3',23,GOLD,700,'Poppins, Arial, sans-serif')+text(111,523,'Nepali quote pairs transcribed',15,INK,550)
 c+=line(462,507,462,530,LINE,1)
 c+=text(487,523,'PENDING',14,RED,700,letter=.6)+text(566,523,'independent bilingual + legal review',15,MUTED,500)
 c+=text(62,572,'No translation equivalence or training eligibility is inferred from a paired quotation.',15,GOLD,550)
@@ -140,7 +149,7 @@ save('03-bilingual-source-evidence',c)
 
 # 4 — transparent arithmetic in the Article 274(8) pilot model.
 c=frame(4,'Each House gets its own denominator.','Pilot reading of Article 274(8): the two-thirds numerical condition is applied per House.')
-c+=text(62,112,'Article 274(8) · numerical condition only',36,INK,650,'Georgia, serif')
+c+=text(62,112,'Article 274(8) · numerical condition only',36,INK,650,'Poppins, Arial, sans-serif')
 c+=text(62,145,'a = yes votes   ·   n = then-members   ·   model condition: 3a ≥ 2n',17,MUTED)
 # Full capacity house threshold bars
 for y,label,total,yes,minimum,col in [(225,'House of Representatives',275,184,184,BLUE),(314,'National Assembly',59,40,40,TEAL)]:
@@ -155,28 +164,28 @@ for y,label,total,yes,minimum,col in [(225,'House of Representatives',275,184,18
 # pooling trap panel
 c+=rect(770,183,368,212,PANEL,16,RED,1.2)
 c+=chip(796,204,'POOLING SHORTCUT',RED,175)
-c+=text(796,278,'200 + 23 = 223',30,INK,650,'Georgia, serif')
+c+=text(796,278,'200 + 23 = 223',30,INK,650,'Poppins, Arial, sans-serif')
 c+=text(796,310,'223 / 334 ≥ 2/3  → pooled pass',16,TEAL,600)
 c+=text(796,342,'23 / 59 < 40 / 59  → House fails',16,RED,600)
 c+=text(796,373,'A model counterexample—not a legal defect.',13,MUTED,500)
 # bound statement
-c+=rect(62,436,1076,86,'#1A282E',13,'none')
+c+=rect(62,436,1076,86,'#E8F5FB',13,'none')
 c+=text(88,468,'What this proves',16,TEAL,700)
 c+=text(88,496,'The pilot checks the per-House vote model at full constitutional capacity.',16,INK,550)
 c+=text(696,468,'What it does not decide',16,GOLD,700)
-c+=text(696,496,'Provincial consent, deadlines, other limits, or authentication.',16,INK,550)
+c+=text(696,496,'Provincial consent, deadlines, or authentication.',16,INK,550)
 c+=text(62,548,'Article 274 interpretation remains a draft and needs independent legal review.',14,GOLD,550)
 save('04-two-houses-threshold',c)
 
 # 5 — review gate facts and path into training exports.
 c=frame(5,'A proof is not a training approval.','Keep source evidence, interpretation, theorem, and human review as distinct records.')
-c+=text(62,112,'From legal text to corpus record',36,INK,650,'Georgia, serif')
+c+=text(62,112,'From legal text to corpus record',36,INK,650,'Poppins, Arial, sans-serif')
 c+=text(62,145,'Training examples keep provenance and review attached at every step.',17,MUTED)
 steps=[('01','SOURCE','edition · page'),('02','ANNOTATION','rule · quote'),('03','LEAN','model · theorem'),('04','REVIEW','legal + bilingual'),('05','TRAINING','approved record')]
 start=92;gap=218
 for i,(num,head,sub) in enumerate(steps):
  x=start+i*gap; col=TEAL if i<3 else (GOLD if i==3 else RED)
- c+=circle(x+40,260,38,'#16252A',col,2)+text(x+40,266,num,17,col,700,anchor='middle')
+ c+=circle(x+40,260,38,'#FFFFFF',col,2)+text(x+40,266,num,17,col,700,anchor='middle')
  c+=text(x+40,324,head,15,col,700,anchor='middle',letter=.55)
  c+=text(x+40,351,sub,13,MUTED,500,anchor='middle')
  if i<4:c+=line(x+81,260,x+gap-3,260,DIM,1.5,.8)
@@ -185,8 +194,8 @@ c+=line(start+3*gap+150,208,start+3*gap+150,370,GOLD,3)
 c+=text(start+3*gap+150,397,'GATE',12,GOLD,700,anchor='middle',letter=.8)
 # current snapshot metrics
 c+=rect(62,429,1076,99,PANEL,15)
-c+=text(92,470,'7',35,BLUE,700,'Georgia, serif')+text(127,468,'research examples',16,INK,500)
-c+=text(391,470,'0',35,RED,700,'Georgia, serif')+text(426,468,'approved for training',16,INK,500)
+c+=text(92,470,'7',35,BLUE,700,'Poppins, Arial, sans-serif')+text(127,468,'research examples',16,INK,500)
+c+=text(391,470,'0',35,RED,700,'Poppins, Arial, sans-serif')+text(426,468,'approved for training',16,INK,500)
 c+=text(790,465,'All 7 annotations pending review',16,GOLD,600)
 c+=text(790,492,'The approved split is empty by design.',14,MUTED,450)
 c+=text(62,562,'Next: align Nepali provisions to page images, then record independent legal and bilingual review.',15,MUTED,500)
@@ -204,6 +213,7 @@ ledger={
   '04-two-houses-threshold':{'facts':['184/275 and 40/59 are minimum passing counts at full capacity under pilot model','200/275 + 23/59 pooled sum passes but second house fails','other amendment steps out of scope'],'sources':['NepalConstitution/Pilot.lean','data/annotations.json','output/verification.json']},
   '05-review-gate':{'facts':['7 research examples','0 approved training records','7 annotations pending review'],'sources':['output/demo-data.json','data/annotations.json','output/training.approved.jsonl']}
  },
+ 'branding':{'reference':'HimalayaAI Brand Guidelines v1.1, primary lockup and palette sections','palette':['#40CFDE','#106EFD','#0B1D3A','#FFFFFF'],'logo_asset':'social/assets/hal-primary-lockup.png','logo_note':'Primary lockup cropped from the guideline example; wordmark width matches the mark.'},
  'render_note':'SVG is editable vector source. PNG raster was rendered with local Chromium at native 1200×675. No image-generation model was used; all diagrams are generated from project data.'
 }
 (OUT/'claims.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')
